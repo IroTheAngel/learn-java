@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Java</title>
+<meta name="description" content="A free Java course for beginners. Write and run real Java right in the browser. No installing.">
+<meta property="og:title" content="Learn Java with Mochi">
+<meta property="og:description" content="A free Java course for beginners. Write and run real Java right in the browser. No installing.">
+<meta property="og:image" content="https://irotheangel.github.io/learn-java/mochi.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312304c'/%3E%3Cpath d='M12 9 6 16l6 7M20 9l6 7-6 7' fill='none' stroke='%23f79a34' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+* { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }
+:root {
+  --ink: #0e2a43; --soft: #47627c; --line: #d0dfec; --snow: #f3f8fd; --ice: #dceeff; --blue: #1a5f9e;
+  --sun: #f79a34; --sun-edge: #c26c12; --night: #12304c; --good: #1a7450; --good-bg: #e2f5ec; --bad: #ad352d; --bad-bg: #fdeeec;
+  --mono: "Cascadia Code", Consolas, monospace;
+  --sign: Bahnschrift, "DIN Alternate", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --lift: 0 1px 2px #1a4a7514, 0 4px 8px #1a4a7512, 0 14px 28px #1a4a7514;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: #fff; }
+body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.6 var(--body); display: grid; grid-template-columns: 296px minmax(0, 1fr); min-height: 100vh; }
+body.home { display: block; } body.home > nav { display: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--sign); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(32px, 4.4vw, 46px); } h2 { font-size: 27px; } h3 { font-size: 21px; }
+p { margin: 0 0 16px; }
+.muted { color: var(--soft); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.btn { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 18px; min-height: 44px; font-weight: 600; box-shadow: 0 3px 0 var(--line); transition: transform .1s ease-out, box-shadow .1s ease-out, background .1s; }
+.btn:hover { background: var(--snow); }
+.btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line); }
+.btn.main { background: var(--sun); border-color: var(--sun); color: #2b1600; box-shadow: 0 3px 0 var(--sun-edge); }
+.btn.main:hover { background: #ffa94d; } .btn.main:active { box-shadow: 0 0 0 var(--sun-edge); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.big { font-size: 19px; padding: 13px 26px; }
+
+/* ---- home ---- */
+.hero { position: relative; overflow: hidden; background: #b4d9f8; height: max(570px, 39vw); }
+.hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.head { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px max(5vw, 20px, (100vw - 1195px) / 2); }
+.brand { font: 700 21px/1 var(--sign); border: 0; background: none; padding: 8px 0; }
+.stats { display: flex; gap: 10px 26px; margin: 0; }
+.stats div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 6px; }
+.stats dt { font-size: 15px; } .stats dd { margin: 0; font: 700 21px/1 var(--sign); font-variant-numeric: tabular-nums; }
+.pitch { position: absolute; z-index: 1; left: max(5vw, 20px, (100vw - 1195px) / 2); top: 116px; width: min(430px, 29vw); }
+.pitch p { margin: 14px 0 24px; font-size: 18px; }
+.node { cursor: pointer; } .node .pt, .node .board { transition: transform .14s ease-out; transform-box: fill-box; transform-origin: center; } .stop-pt:hover .pt { transform: scale(1.4); } .camp:hover .board { transform: translateY(-3px); }
+.camp text, #tip text { font: 600 15px var(--sign); fill: #fff; } .camp .num { fill: #ffd9a8; }
+.ring { animation: ring 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; } @keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+.flame { animation: flick .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; } @keyframes flick { from { transform: scale(.9, .88) skewX(-4deg); } to { transform: scale(1.06, 1.12) skewX(4deg); } }
+.flag { animation: raise .4s ease-out; transform-origin: bottom; transform-box: fill-box; }
+@keyframes raise { from { transform: scaleY(0); } }
+
+.band { padding: clamp(44px, 6vw, 80px) max(5vw, 20px); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.leg { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 12px 48px; padding: 30px 0; }
+.leg + .leg { border-top: 1px solid var(--line); }
+.leg p { margin: 6px 0 0; font-size: 16px; } .leg .count { font-weight: 600; color: var(--ink); }
+.stops { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.stop { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 15px 7px 11px; min-height: 42px; font-size: 16px; text-align: left; display: inline-flex; align-items: center; gap: 9px; transition: background .1s; }
+.stop:hover { background: var(--ice); }
+.stop.done { background: var(--ice); border-color: var(--ice); }
+.stop.now { background: var(--sun); border-color: var(--sun); color: #2b1600; font-weight: 600; }
+.stop.now .dot { border-color: #2b1600; }
+.when { color: var(--soft); font-size: 14px; } .stop.now .when { color: inherit; } .ice .stop.done { border-color: #a9c9e6; }
+
+.castle { background: var(--night); color: #fff; overflow: hidden; padding-bottom: 0; }
+.castle .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 56px; align-items: end; }
+.castle svg { display: block; width: 100%; overflow: visible; }
+.castle p { color: #d3e4f4; margin-top: 12px; } .castle .say { padding-bottom: clamp(44px, 6vw, 80px); }
+.steps { display: flex; gap: 6px; margin: 20px 0 24px; } .steps i { flex: 1; max-width: 44px; height: 10px; border-radius: 5px; background: #35597a; } .steps i.on { background: var(--sun); }
+.castle .btn.main:focus-visible { outline-color: #fff; }
+
+.ice { background: var(--ice); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 72px; }
+.days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; margin-top: 20px; }
+.days i { aspect-ratio: 1; border-radius: 6px; background: #fff; } .days i.on { background: var(--sun); }
+
+/* ---- lesson list ---- */
+nav { background: var(--snow); height: 100vh; position: sticky; top: 0; overflow-y: auto; padding: 22px 14px 40px; }
+nav .home-link { font: 700 21px/1.2 var(--sign); border: 0; background: none; padding: 6px 10px; border-radius: 8px; }
+nav .small { padding: 0 10px 8px; color: var(--soft); font-size: 15px; }
+nav details { margin-top: 6px; }
+nav summary { cursor: pointer; font-weight: 600; padding: 9px 10px; border-radius: 10px; display: flex; justify-content: space-between; gap: 8px; list-style: none; font-size: 16px; }
+nav summary::-webkit-details-marker { display: none; }
+nav summary:hover, .home-link:hover, .les:hover { background: var(--ice); }
+nav summary span { font-weight: 400; color: var(--soft); font-variant-numeric: tabular-nums; }
+.les { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 10px; font-size: 15px; line-height: 1.3; }
+.les.here { background: #fff; font-weight: 600; box-shadow: var(--lift); }
+.dot { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #86a8c6; display: grid; place-items: center; }
+.done .dot { background: var(--good); border-color: var(--good); }
+.dot svg { display: none; width: 10px; } .done .dot svg { display: block; }
+
+/* ---- lesson ---- */
+main { width: 100%; } body:not(.home) main { padding: 0 clamp(18px, 5vw, 72px) 96px; max-width: 1120px; }
+.lead { margin: 0 calc(-1 * clamp(18px, 5vw, 72px)); padding: 44px clamp(18px, 5vw, 72px) 0; }
+.lead .where { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; color: var(--soft); font-size: 16px; }
+.pips { display: flex; gap: 5px; } .pips i { width: 20px; height: 6px; border-radius: 3px; background: var(--line); } .pips i.on { background: var(--good); } .pips i.at { background: var(--sun); }
+.text { font-size: 18px; line-height: 1.62; max-width: 66ch; margin-top: 24px; }
+.text ul { margin: 0 0 16px; padding-left: 22px; } .text li { margin: 6px 0; } .text li::marker { color: var(--blue); }
+code { font-family: var(--mono); font-size: .86em; background: #e6f1fc; padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.card { margin-top: 56px; } .card > h2 { margin-bottom: 16px; }
+#q { margin-top: 28px; }
+
+.tools { margin-top: 16px; }
+.stdin { margin-top: 18px; } .stdin label { font-size: 16px; font-weight: 600; display: block; margin-bottom: 4px; }
+.stdin textarea { width: 100%; font: 15px/24px var(--mono); border: 1px solid #a9c1d6; border-radius: 10px; padding: 9px 14px; resize: vertical; color: var(--ink); background: #fff; }
+.out { margin-top: 16px; border-radius: 14px; padding: 16px 18px; background: var(--night); color: #eaf4fd; font: 15px/24px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+.note { margin-top: 16px; border-radius: 14px; padding: 16px 18px; background: var(--ice); }
+.note.good { background: var(--good-bg); color: #0c4a31; } .note.bad { background: var(--bad-bg); color: #7a211b; }
+.note p:last-child { margin: 0; }
+.win { display: flex; gap: 20px; align-items: center; padding: 22px; } .win svg { flex: none; width: 76px; } .win h3 { margin-bottom: 4px; }
+.checks { list-style: none; padding: 0; margin: 16px 0 0; } .checks li { display: grid; grid-template-columns: 74px minmax(0, 1fr); padding: 9px 0; border-top: 1px solid var(--line); }
+.checks .yes b { color: var(--good); } .checks .no b { color: var(--bad); }
+.snip { margin: 14px 0 20px; padding: 12px 16px; border-radius: 12px; background: #f5f9fd; box-shadow: inset 0 0 0 1px var(--line); font: 15px/24px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; } .snip i { display: block; font-style: normal; text-indent: -2ch; min-height: 24px; } .snip .c { color: #1a7450; font-style: normal; }
+.twin { margin-top: 40px; } .twin h2 { margin-bottom: 14px; } .twins { display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--lift); background: #fff; }
+.twins > div { min-width: 0; padding: 12px 16px 16px; } .twins > div + div { border-left: 1px solid var(--line); } .twins h3 { font: 700 15px/1.3 var(--sign); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; } .twins h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: #3b78b0; } .twins .j h3::before { background: var(--sun); }
+.twins pre { margin: 0; font: 13.5px/21px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; } .twins i { display: block; font-style: normal; padding-left: 2ch; text-indent: -2ch; min-height: 21px; }
+.twins .k { color: #0033b3; } .twins .s { color: #067d17; } .twins .c { color: #5f6b7a; } .twins .n { color: #1750eb; } .twins .m { color: #00627a; } .twins .a { color: #7a6200; }
+.twin .text { margin-top: 14px; }
+@media (max-width: 700px) { .twins { grid-template-columns: minmax(0, 1fr); } .twins > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.cmp pre { margin: 4px 0 0; padding: 10px 12px; background: #fff; color: var(--ink); border-radius: 10px; font: 14px/21px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 41px; }
+
+/* ---- code window, in the style of IntelliJ's light theme ---- */
+.ide { --jb: #3574f0; --edge: #e3e5eb; --bar: #f2f4f8; border-radius: 14px; background: var(--bar); box-shadow: 0 0 0 1px #d3d8e2, var(--lift); padding: 0 6px 6px; font: 14px/20px var(--body); color: #1f2329; }
+.ide:focus-within { box-shadow: 0 0 0 1px #a9c0ee, var(--lift); }
+.ide button { min-height: 0; }
+.bar1 { display: flex; align-items: center; gap: 6px; padding: 7px 4px 7px 6px; position: relative; flex-wrap: wrap; }
+.proj { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-right: auto; }
+.proj i { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #f79a34, #e2571f); color: #fff; font: 700 12px/22px var(--body); text-align: center; }
+.tool { border: 0; background: none; border-radius: 7px; padding: 6px 11px; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; transition: background .1s; }
+.tool:hover { background: #dfe3ec; } .tool:active { background: #d0d6e2; } .tool:disabled { opacity: .55; }
+.tool.go { background: #e0f2e4; color: #155c2a; } .tool.go:hover { background: #cdead4; } .tool.go svg { fill: #1f8a3b; }
+.prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; overflow: hidden; visibility: hidden; } .running .prog { visibility: visible; }
+.prog::before { content: ""; display: block; height: 100%; width: 35%; background: var(--jb); border-radius: 3px; animation: slide 1s linear infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+.mid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; } .mid.two { grid-template-columns: 176px minmax(0, 1fr); }
+.isle { background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px var(--edge); }
+.tree { padding: 8px 6px; } .tree b { display: block; padding: 2px 8px 6px; font-weight: 600; }
+.tree button, .tabs .tab { border: 0; background: none; display: flex; align-items: center; gap: 7px; }
+.tree button { width: 100%; padding: 4px 8px 4px 20px; border-radius: 6px; text-align: left; overflow-wrap: anywhere; } .tree button:hover { background: #eef0f5; } .tree button.on { background: #d4e2ff; }
+.ico { flex: none; width: 16px; height: 16px; border-radius: 50%; background: #e2ecff; box-shadow: inset 0 0 0 1px #3574f0; color: #2a5fc9; font: 700 10px/16px var(--body); text-align: center; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--edge); padding: 0 4px; }
+.tabs > * { flex: none; }
+.tabs .tab { padding: 9px 10px 7px; border-bottom: 3px solid transparent; white-space: nowrap; color: #4c5260; } .tabs .tab:hover { background: #f4f5f9; } .tabs .tab.on { border-color: var(--jb); color: #1f2329; font-weight: 600; }
+.tabs .bad { text-decoration: underline wavy #db3b4b; text-underline-offset: 3px; }
+.tabs .x { border: 0; background: none; border-radius: 5px; padding: 0 5px; color: #6c707e; align-self: center; margin-left: -8px; } .tabs .x:hover { background: #e3e5eb; }
+.tabs input { font: 14px var(--body); width: 130px; margin: 5px; padding: 3px 8px; border: 1px solid #a9c1d6; border-radius: 6px; }
+.edit { position: relative; }
+.pane { position: relative; display: grid; grid-template-columns: 62px minmax(0, 1fr); }
+.gut, .pane pre, .pane textarea { font: 15px/24px "JetBrains Mono", var(--mono); margin: 0; padding: 10px 0 14px; tab-size: 4; font-variant-ligatures: none; }
+.gut { text-align: right; padding-right: 14px; color: #747988; user-select: none; border-right: 1px solid var(--edge); position: relative; z-index: 1; }
+.gut div { height: 24px; position: relative; } .gut .cur { color: #1f2329; }
+.gut button { position: absolute; left: 6px; top: 3px; width: 18px; height: 18px; padding: 3px; border: 0; background: none; border-radius: 5px; display: grid; } .gut button:hover { background: #dff1e3; } .gut svg { fill: #1f8a3b; width: 12px; height: 12px; }
+.gut .oops::before { content: "!"; position: absolute; left: 8px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #db3b4b; color: #fff; font: 700 12px/16px var(--body); text-align: center; } .gut .oops button { display: none; }
+.line { position: absolute; left: 0; right: 0; height: 24px; background: #f2f6ff; pointer-events: none; } .line.err { background: #fdeaec; box-shadow: inset 0 -2px 0 #db3b4b; }
+.scroll { position: relative; overflow-x: auto; }
+.pane pre, .pane textarea { padding-left: 12px; padding-right: 16px; white-space: pre; min-width: 100%; }
+.pane pre { width: max-content; min-height: 48px; position: relative; }
+.pane textarea { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; outline: 0; resize: none; background: none; color: transparent; caret-color: #000; overflow: hidden; }
+.pane textarea::selection { background: #a6d2ff99; }
+.k { color: #0033b3; } .s { color: #067d17; } .c { color: #6b7080; font-style: italic; } .n { color: #1750eb; } .a { color: #7d6b00; } .f { color: #871094; } .m { color: #00627a; }
+.pop { position: absolute; z-index: 4; min-width: 270px; max-width: 90%; background: #fff; border-radius: 9px; box-shadow: 0 0 0 1px #cfd4de, 0 10px 28px #1a2f5033; padding: 4px; font: 14px/22px "JetBrains Mono", var(--mono); animation: pop .1s ease-out; }
+.pop div { display: flex; justify-content: space-between; gap: 24px; padding: 2px 9px; border-radius: 6px; cursor: pointer; } .pop div.on { background: #d4e2ff; } .pop span { color: #6c707e; font: 13px/22px var(--body); }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
+.foot { display: flex; justify-content: flex-end; gap: 18px; border-top: 1px solid var(--edge); padding: 4px 14px; font-size: 13px; color: #5a5f6d; }
+.ide .stdin { margin: 6px 0 0; padding: 9px 14px 10px; } .ide .stdin label { font-size: 14px; } .ide .stdin textarea { border: 1px solid #c9ceda; border-radius: 7px; display: block; padding: 6px 10px; }
+.cons { margin-top: 6px; animation: rise .22s ease-out; }
+.cons header { display: flex; gap: 12px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--edge); font-weight: 600; } .cons header span { font-weight: 400; color: #4c5260; border-bottom: 3px solid var(--jb); margin-bottom: -9px; padding-bottom: 6px; }
+.cons pre { margin: 0; padding: 12px 14px; font: 14px/22px "JetBrains Mono", var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 380px; overflow: auto; }
+.cons .red { color: #b3212f; } .cons .exit { color: #1750eb; } .cons a { color: #2a5fc9; text-decoration: underline; cursor: pointer; }
+.link { display: inline-flex; align-items: center; gap: 8px; } .link::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #1f8a3b; animation: pulse 2s ease-in-out infinite; }
+
+
+.quiz + .quiz { margin-top: 32px; }
+.quiz p { font-weight: 600; font-size: 18px; margin-bottom: 10px; }
+.opt { display: block; width: 100%; max-width: 66ch; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 11px 16px; margin-top: 10px; box-shadow: 0 2px 0 var(--line); transition: background .1s; }
+.opt:not(:disabled):hover { background: var(--snow); border-color: #86a8c6; } .opt:disabled { cursor: default; color: inherit; }
+.opt.right { background: var(--good-bg); border-color: var(--good); box-shadow: 0 2px 0 var(--good); font-weight: 600; } .opt.wrong { background: var(--bad-bg); border-color: var(--bad); box-shadow: 0 2px 0 var(--bad); }
+.quiz .note { max-width: 66ch; }
+.ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+#alert { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #7a211b; color: #fff; padding: 12px 20px; border-radius: 12px; width: max-content; max-width: calc(100vw - 32px); z-index: 5; }
+[hidden] { display: none !important; }
+
+/* ---- motion ---- */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+@keyframes bump { 40% { transform: scale(1.025); } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes drift { to { transform: translateX(150px); } }
+@keyframes wave { 50% { transform: skewY(-7deg) scaleX(.93); } }
+@keyframes sunup { from { transform: translateY(120px); opacity: .3; } }
+@keyframes glow { 50% { opacity: .55; } }
+@keyframes float { from { opacity: 0; transform: translateY(26px) scale(.7); } 60% { transform: translateY(-5px) scale(1.1); } }
+.cloud { animation: drift 48s ease-in-out infinite alternate; } .cloud.b { animation-duration: 70s; animation-direction: alternate-reverse; }
+.cloth { animation: wave 1.7s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+.sun { animation: sunup 1.3s cubic-bezier(.2, .8, .3, 1); }
+.lamp { animation: glow 5s ease-in-out infinite; } .lamp:nth-of-type(3n) { animation-delay: -2.4s; }
+.twinkle circle { animation: glow 3s ease-in-out infinite; } .twinkle circle:nth-child(2n) { animation-delay: -1.1s; animation-duration: 4.2s; } .twinkle circle:nth-child(3n) { animation-delay: -2s; }
+.camp-spot { animation: glow 1.1s ease-in-out infinite; }
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pitch > * { animation: rise .45s ease-out both; } .pitch > :nth-child(2) { animation-delay: .07s; } .pitch > :nth-child(3) { animation-delay: .14s; }
+.stop, .tool, .les { transition: background .12s, transform .12s ease-out; } .stop:hover { transform: translateY(-2px); }
+.note, .checks li { animation: rise .25s ease-out both; }
+.checks li { animation-delay: calc(var(--i) * 45ms); }
+.opt.right { animation: bump .3s ease-out; } .opt.wrong { animation: shake .3s ease-out; }
+.steps i.on, .pips i.at { animation: grow .5s ease-out both; transform-origin: left; } @keyframes grow { from { transform: scaleX(0); } }
+.win { animation: bump .4s ease-out; } .plus { display: inline-block; font: 700 27px/1 var(--sign); color: #0c4a31; animation: float .5s ease-out .15s both; margin-left: auto; align-self: center; white-space: nowrap; }
+#react { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+#react canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#react .pal { position: absolute; left: 50%; bottom: 0; width: 230px; margin-left: -115px; animation: popup 1.75s both; } #react .pal .mochi { width: 230px; height: 230px; }
+#react .say { position: absolute; left: 50%; bottom: 214px; width: max-content; max-width: 92vw; translate: -50% 0; padding: 9px 24px 11px; border-radius: 18px; font: 700 34px/1.15 var(--sign); color: #fff; background: var(--good); box-shadow: 0 5px 0 #0c4a31, 0 16px 34px #0e2a4340; text-align: center; animation: stamp 1.75s both; }
+#react .say small { display: block; font: 600 17px/1.3 var(--body); }
+#react.no .say { background: var(--night); box-shadow: 0 5px 0 #071c30, 0 16px 34px #0e2a4340; animation-name: drop; } #react.no .pal { animation-name: peek; }
+#react.big .pal, #react.big .say { animation-duration: 2.7s; } #react.big .pal { width: 300px; margin-left: -150px; } #react.big .pal .mochi { width: 300px; height: 300px; } #react.big .say { bottom: 284px; font-size: 44px; }
+@keyframes popup { 0% { transform: translateY(105%); } 16% { transform: translateY(-9%) scale(.95, 1.07); } 25% { transform: translateY(3%) scale(1.05, .95); } 33%, 82% { transform: none; } 100% { transform: translateY(105%); } }
+@keyframes peek { 0% { transform: translateY(105%); } 24%, 80% { transform: translateY(14%); } 100% { transform: translateY(105%); } }
+@keyframes stamp { 0%, 10% { opacity: 0; transform: scale(.3) rotate(-9deg); } 24% { opacity: 1; transform: scale(1.16) rotate(3deg); } 33%, 84% { opacity: 1; transform: rotate(-2deg); } 100% { opacity: 0; transform: translateY(30px); } }
+@keyframes drop { 0%, 10% { opacity: 0; transform: translateY(-60px); } 24% { opacity: 1; transform: translateY(32px) rotate(-1deg); } 32% { transform: translateY(22px) rotate(4deg); } 42%, 84% { opacity: 1; transform: translateY(26px) rotate(2deg); } 100% { opacity: 0; transform: translateY(60px); } }
+main.jolt { animation: jolt .38s ease-out; } @keyframes jolt { 15% { transform: translate(-9px, 3px); } 35% { transform: translate(8px, -3px); } 55% { transform: translate(-5px, 2px); } 78% { transform: translate(3px, 0); } }
+@media (max-width: 560px) { #react .say, #react.big .say { font-size: 27px; } }
+nav { view-transition-name: nav; }
+::view-transition-old(root) { animation: gone .12s ease-in both; } ::view-transition-new(root) { animation: come .24s ease-out both; }
+@keyframes gone { to { opacity: 0; } } @keyframes come { from { opacity: 0; transform: translateY(12px); } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .leg, .pair > div, .castle svg { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; } } }
+@media (max-width: 700px) { .mid.two { grid-template-columns: minmax(0, 1fr); } .tree { display: none; } .pane { grid-template-columns: 50px minmax(0, 1fr); } .gut { padding-right: 9px; } .gut button { left: 0; } .proj { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+@media (max-width: 1359px) {
+  .hero { height: auto; padding-top: 84px; background: linear-gradient(#a8d2f7, #cfe7fb); }
+  .hero > svg { position: static; height: 66vw; -webkit-mask-image: linear-gradient(transparent, #000 90px); mask-image: linear-gradient(transparent, #000 90px); }
+  @media (min-width: 800px) { .hero > svg { height: min(58vw, 620px); } }
+  .pitch { position: static; width: auto; padding: 0 max(5vw, 20px) 8px; }
+  .leg { grid-template-columns: 1fr; } .pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  body { display: block; }
+  nav { height: auto; position: static; padding: 12px 14px; }
+  nav .units { display: none; } nav.open .units { display: block; }
+  .lead { padding-top: 28px; }
+  .castle .wrap { grid-template-columns: 1fr; } .castle .say { padding-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .hero > svg { height: 350px; } .cmp { grid-template-columns: 1fr; }
+  .head { padding-top: 14px; } .stats { gap: 14px; } .stats div:last-child { display: none; } .stats dt { font-size: 14px; }
+  .days { grid-template-columns: repeat(7, 1fr); max-width: 300px; } .win { align-items: flex-start; } .win svg { width: 52px; }
+}
+@media (min-width: 821px) { #menu { display: none; } }
+/* ---- tutor ---- */
+.mochi { display: block; flex: none; overflow: visible; }
+.mochi .head { transform-box: view-box; transform-origin: 235px 320px; transition: transform .35s ease-out; } .mochi .shut { opacity: 0; animation: blink 5.5s infinite; } @keyframes blink { 0%, 95.4%, 98.6%, 100% { opacity: 0; } 96%, 98% { opacity: 1; } }
+.mochi.think .head { animation: ponder 2.6s ease-in-out infinite alternate; } @keyframes ponder { from { transform: rotate(-7deg); } to { transform: rotate(1deg); } }
+.mochi.happy .shut { animation: none; opacity: 1; } .mochi.happy .head { animation: nod .5s ease-in-out 4 alternate; } @keyframes nod { to { transform: translateY(12px); } }
+.mochi.worry .head { transform: rotate(-7deg); }
+#askbtn .mochi { width: 80px; height: 80px; margin: -44px -4px -10px -12px; } #askbtn:hover .mochi:not(.think):not(.happy) .head { transform: rotate(-7deg); }
+#tutor header .mochi { width: 66px; height: 66px; margin: -8px 2px -13px -8px; } #tutor header div { flex: 1; } #tutor header p { margin: 2px 0 0; font-size: 14px; line-height: 1.3; color: var(--soft); }
+.hello { text-align: center; } .hello .mochi { width: 200px; height: 200px; margin: 8px auto 0; } .hello p { background: var(--ice); border-radius: 16px; padding: 14px 18px; }
+#askbtn { position: fixed; right: 22px; bottom: 22px; z-index: 5; display: flex; align-items: center; gap: 9px; box-shadow: 0 3px 0 var(--sun-edge), 0 10px 26px #12304c40; }
+body.asking #askbtn { display: none; }
+#tutor { position: fixed; z-index: 5; top: 0; right: 0; bottom: 0; width: 400px; max-width: 100vw; background: #fff; border-left: 1px solid var(--line); box-shadow: -12px 0 34px #12304c1c; display: flex; flex-direction: column; animation: slide .36s cubic-bezier(.2, .9, .25, 1); view-transition-name: tutor; }
+#tutor[hidden] { display: none; } @keyframes slide { from { transform: translateX(100%); } }
+#tutor.closing { animation: away .24s cubic-bezier(.5, 0, .9, .5) forwards; pointer-events: none; } @keyframes away { to { transform: translateX(104%); } }
+#tutor:not(.closing) > :not(header) { animation: rise .3s .14s ease-out backwards; } #tutor:not(.closing) > #ideas { animation-delay: .2s; } #tutor:not(.closing) > #askform { animation-delay: .25s; } #tutor:not(.closing) > .small { animation-delay: .28s; }
+#tutor.closing header .mochi { visibility: hidden; }
+#askbtn.back { animation: back .38s cubic-bezier(.3, 1.5, .5, 1); } @keyframes back { from { transform: translateY(26px) scale(.7); opacity: 0; } }
+.leap { position: fixed; z-index: 7; margin: 0; pointer-events: none; transform-origin: 0 0; }
+body:not(.home) main { transition: margin-right .3s cubic-bezier(.2, .9, .25, 1); }
+#tutor header { display: flex; align-items: center; gap: 8px; padding: 14px 14px 12px 20px; border-bottom: 1px solid var(--line); } #tutor header h2 { font-size: 21px; }
+.plain { border: 0; background: none; border-radius: 10px; padding: 6px 10px; min-height: 40px; min-width: 40px; font-size: 15px; color: var(--soft); } .plain:hover { background: var(--ice); color: var(--ink); }
+#talk { flex: 1; overflow-y: auto; padding: 18px 20px; font-size: 16px; line-height: 1.55; overscroll-behavior: contain; }
+#talk .me { background: var(--ice); border-radius: 14px 14px 4px 14px; padding: 9px 14px; margin: 0 0 14px auto; width: fit-content; max-width: 88%; white-space: pre-wrap; overflow-wrap: anywhere; }
+#talk .ai { margin: 0 0 20px; overflow-wrap: anywhere; } #talk .ai p, #talk .ai ul { margin: 0 0 10px; } #talk .ai ul, #talk .ai ol { margin: 0 0 10px; padding-inline: 20px 0; } #talk code { unicode-bidi: isolate; direction: ltr; }
+#talk code { background: #e7f1fb; border-radius: 5px; padding: 1px 5px; font: .9em var(--mono); }
+#talk pre { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; background: #fff; font: 14px/21px "JetBrains Mono", var(--mono); overflow-x: auto; }
+#talk pre .c { color: #6f7685; font-style: italic; } #talk pre .s { color: #067d17; } #talk pre .k { color: #0033b3; } #talk pre .n { color: #1750eb; } #talk pre .a { color: #7a6a00; } #talk pre .f { color: #871094; } #talk pre .m { color: #00627a; }
+#talk .note { margin: 0 0 16px; } #talk .note .btn { margin-top: 4px; }
+.wait { display: inline-flex; gap: 5px; padding: 8px 0; } .wait i { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); animation: hop .9s ease-in-out infinite; } .wait i:nth-child(2) { animation-delay: .15s; } .wait i:nth-child(3) { animation-delay: .3s; } @keyframes hop { 40% { transform: translateY(-6px); } 0%, 80%, 100% { transform: none; } }
+#ideas { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 20px 12px; } #ideas button { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 5px 13px; font-size: 15px; min-height: 36px; text-align: left; } #ideas button:hover { background: var(--ice); }
+#askform { display: flex; gap: 9px; align-items: flex-end; padding: 0 20px; } #askform textarea { flex: 1; font: inherit; font-size: 16px; line-height: 1.45; color: inherit; border: 1px solid #a9c1d6; border-radius: 12px; padding: 10px 13px; resize: none; max-height: 160px; }
+#tutor .small { padding: 9px 20px 14px; font-size: 13.5px; line-height: 1.4; color: var(--soft); margin: 0; }
+@media (min-width: 821px) { body.asking:not(.home) main { width: auto; margin-right: 400px; } }
+@media (min-width: 821px) and (max-width: 1239px) { body.asking:not(.home) { grid-template-columns: minmax(0, 1fr); } body.asking:not(.home) nav { display: none; } }
+@media (max-width: 560px) { #tutor { width: 100vw; border: 0; } #askbtn { right: 14px; bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+#credit { grid-column: -2 / -1; padding: 28px 24px 96px; text-align: center; font-size: 14px; color: var(--soft); } #credit a { color: var(--blue); }
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Lessons"></nav>
+<main id="main"></main>
+<footer id="credit">Built with <a href="https://cheerpj.com" target="_blank" rel="noopener">CheerpJ</a> and <a href="https://github.com/IroTheAngel/learn-java" target="_blank" rel="noopener">OpenJDK</a>. Your progress is saved only in this browser.</footer>
+<button id="askbtn" class="btn main"></button>
+<aside id="tutor" aria-label="Mochi, your tutor" hidden>
+  <header><div><h2>Mochi</h2><p>Judges your code a bit</p></div><button class="plain" id="fresh">New chat</button><button class="plain" id="shut" aria-label="Close the chat">&#10005;</button></header>
+  <div id="talk" aria-live="polite"></div>
+  <div id="ideas"></div>
+  <form id="askform"><textarea rows="1" dir="auto" aria-label="Your question" placeholder="Ask Mochi a question"></textarea><button class="btn main" id="send">Ask</button></form>
+  <p class="small">Nothing is sent from this site. You choose where to paste it.</p>
+</aside>
+<div id="alert" role="alert" hidden></div>
+<script src="lessons1.js"></script>
+<script src="lessons2.js"></script>
+<script src="lessons4.js"></script>
+<script>
+"use strict";
+const LESSONS = COURSE.flatMap((u, i) => u.lessons.map((l) => Object.assign(l, { unit: i })));
+const CORE = LESSONS.filter((l) => !COURSE[l.unit].side), SIDE = COURSE.filter((u) => u.side);
+const byId = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const inline = (s) => esc(s).replace(/\[\[(.+?)\]\](?!\])/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const prose = (s) => s.trim().split(/\n\n+/).map((block) => {
+  let html = "", list = [];
+  if (block.startsWith("| ")) return `<pre class="snip">${lines(paint(block.replace(/^\| ?/gm, "")))}</pre>`;
+  const flush = () => { if (list.length) html += "<ul>" + list.map((i) => `<li>${inline(i)}</li>`).join("") + "</ul>"; list = []; };
+  for (const line of block.split("\n")) line.startsWith("- ") ? list.push(line.slice(2)) : (flush(), html += `<p>${inline(line)}</p>`);
+  flush();
+  return html;
+}).join("");
+const CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- progress ---------- */
+// done: {id: {xp, day}}, quiz: {"id:n": {ok, due, step}}, code: {id: text}, days: [..], last: id
+const EMPTY = { done: {}, quiz: {}, code: {}, days: [], last: null };
+let P = structuredClone(EMPTY), loaded = false, saveTimer;
+const day = (add = 0) => { const d = new Date(); d.setDate(d.getDate() + add); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-"); };
+/* ---------- Java inside the browser: CheerpJ runs the JVM, runner.jar holds the compiler ---------- */
+let engine = null, engineReady = false, turn = Promise.resolve();
+function startJava() {
+  return engine ||= (async () => {
+    await new Promise((ok, no) => { const t = document.createElement("script"); t.src = "https://cjrtnc.leaningtech.com/5.1/loader.js"; t.onload = ok; t.onerror = no; document.head.append(t); });
+    await cheerpjInit({ version: 17, status: "none" });
+    const lib = await cheerpjRunLibrary(new URL("runner.jar", location.href).pathname.replace(/^/, "/app"));
+    const runner = await lib.app.Runner;
+    await runner.run("public class Main { public static void main(String[] a) { } }", "", 10);
+    engineReady = true;
+    return runner;
+  })().catch((e) => { engine = null; throw e; });
+}
+const late = (ms) => new Promise((_, no) => setTimeout(no, ms, Error("late")));
+/* One program at a time, because they all share one Java. */
+function runJava(code, input) {
+  const job = turn.then(async () => {
+    const java = await Promise.race([startJava(), late(120000)]);
+    const out = await Promise.race([java.run(code, input, 10), late(30000)]);
+    if (out.startsWith("broken")) throw Error(out);
+    return out;
+  });
+  turn = job.catch(() => {});
+  return job;
+}
+const OFF = "Java could not run. Check your internet connection, then refresh this page. Your code is saved.";
+function alertBar(text) { $("#alert").textContent = text || ""; $("#alert").hidden = !text; }
+function save(now) {
+  if (!loaded) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { localStorage.learnJava = JSON.stringify(P); } catch { alertBar("This browser does not let the site save your progress."); } }, now ? 0 : 400);
+}
+function active() { if (!P.days.includes(day())) P.days.push(day()); }
+const xp = () => Object.values(P.done).reduce((s, d) => s + d.xp, 0) + Object.values(P.quiz).filter((q) => q.ok).length * 5;
+function streak() {
+  let n = 0, back = P.days.includes(day()) ? 0 : -1;
+  while (P.days.includes(day(back - n))) n++;
+  return n;
+}
+const doneIn = (u) => u.lessons.filter((l) => P.done[l.id]).length;
+const next = () => (byId[P.last] && !P.done[P.last] ? byId[P.last] : CORE.find((l) => !P.done[l.id]));
+const dueReviews = () => Object.keys(P.quiz).filter((k) => P.quiz[k].due <= day() && byId[k.split(":")[0]]?.q[k.split(":")[1]]);
+const GAPS = [1, 3, 7, 16, 35, 90];
+function answerQuiz(key, ok, review) {
+  const old = P.quiz[key];
+  if (old && !review) return;
+  const step = !ok ? 0 : old ? Math.min(old.step + 1, GAPS.length - 1) : 1;
+  P.quiz[key] = { ok: ok || !!old?.ok, step, due: day(GAPS[step]) };
+  active(); save();
+}
+
+/* ---------- editor ---------- */
+const KEYWORDS = "abstract boolean break case catch char class continue default do double else enum extends false final finally float for if implements import instanceof int interface long new null package permits private protected public record return sealed static super switch synchronized this throw throws true try var void while yield";
+const TYPES = "String Integer Double Boolean Character Math System Scanner Object ArrayList List HashMap Map TreeMap HashSet Set ArrayDeque Deque Queue PriorityQueue Arrays Collections StringBuilder Optional Stream Collectors IntStream Comparator Thread Exception RuntimeException IllegalArgumentException".split(" ");
+const METHODS = "length charAt substring equals toUpperCase toLowerCase trim contains indexOf replace split isEmpty add get set remove size put getOrDefault containsKey keySet entrySet getKey getValue push pop peek poll offer nextInt nextLine next nextDouble hasNextLine println print printf out toString hashCode append reverse stream filter map toList collect forEach sum count sorted compareTo getMessage max min abs sqrt pow".split(" ");
+const SNIPPETS = { sout: "System.out.println(|);", souf: 'System.out.printf("|");', psvm: "public static void main(String[] args) {\n    |\n}", fori: "for (int i = 0; i < |; i++) {\n    \n}" };
+const TOKEN = new RegExp([
+  /(\/\/.*|\/\*[\s\S]*?\*\/)/, /("""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/, /(@\w+)/,
+  new RegExp(`\\b(${KEYWORDS.split(" ").join("|")})\\b`), /\b(\d[\d_.]*)\b/, /(?<=\bthis\.)(\w+)\b(?!\s*\()/,
+  /(?<=\b(?!(?:new|return|else|throw|case)\b)[\w<>[\],]*[\w>\]]\s+)([A-Za-z_]\w*)(?=\s*\()/,
+].map((r) => r.source).join("|"), "g");
+const KINDS = ["", "c", "s", "a", "k", "n", "f", "m"];
+function paint(code) {
+  let html = "", at = 0;
+  for (const m of code.matchAll(TOKEN)) {
+    html += esc(code.slice(at, m.index)) + `<span class="${KINDS[m.findIndex((g, i) => i && g !== undefined)]}">${esc(m[0])}</span>`;
+    at = m.index + m[0].length;
+  }
+  return html + esc(code.slice(at)) + "\n";
+}
+/* Python next to Java. PY is in lessons4.js. */
+const PYTOKEN = /(#.*)|(f?"""[\s\S]*?"""|f?"(?:\\.|[^"\\\n])*")|(@\w+)|\b(and|as|assert|break|case|class|continue|def|elif|else|except|finally|for|from|if|import|in|is|lambda|match|not|or|pass|raise|return|try|while|with|None|True|False)\b|\b(\d+)\b|(?<=\bdef )(\w+)/g;
+function paintPy(code) {
+  let html = "", at = 0;
+  for (const m of code.matchAll(PYTOKEN)) { html += esc(code.slice(at, m.index)) + `<span class="${"csaknm"[m.slice(1).findIndex((g) => g !== undefined)]}">${esc(m[0])}</span>`; at = m.index + m[0].length; }
+  return html + esc(code.slice(at));
+}
+/* Each line is its own block, so a long line wraps under itself. A text that spans lines is closed and reopened. */
+const lines = (html) => { let open = ""; return html.replace(/\n$/, "").split("\n").map((l) => { const start = open; for (const t of l.match(/<span class="\w*">|<\/span>/g) || []) open = t === "</span>" ? "" : t; const pad = l.match(/^ */)[0].length; return `<i style="padding-left:${pad + 2}ch">${start}${l.slice(pad)}${open ? "</span>" : ""}</i>`; }).join(""); };
+const twin = (id) => !PY[id] ? "" : `<section class="twin"><h2>The same thing in Python</h2><div class="twins"><div><h3>Python</h3><pre>${lines(paintPy(PY[id][0]))}</pre></div><div class="j"><h3>Java</h3><pre>${lines(paint(PY[id][1].replace("\n---\n", "\n\n")))}</pre></div></div><div class="text"><p>${inline(PY[id][2])}</p></div></section>`;
+const PLAY = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1.2v9.6a.8.8 0 0 0 1.2.7l7.6-4.8a.8.8 0 0 0 0-1.4L3.200.5A.8.8 0 0 0 2 1.2z"/></svg>'.replace("3.200.5", "3.2 .5");
+
+/* One program made of several files becomes one text for the compiler. Lines stay in step so errors can be traced back. */
+function combine(files) {
+  const imports = new Set(), starts = []; let line = 2;
+  const bodies = files.map(([name, text]) => {
+    starts.push([name, line]); line += text.split("\n").length;
+    return text.replace(/^[ \t]*(import|package)\s[^;\n]*;/gm, (m, w) => { if (w === "import") imports.add(m.trim()); return ""; });
+  });
+  return { code: [...imports].join(" ") + "\n" + bodies.join("\n"), at: (n) => { const f = starts.findLast(([, s]) => s <= n); return f ? [f[0], n - f[1] + 1] : [files[0][0], 1]; } };
+}
+
+/* The code window. o: files [[name, text]], many, label, title, input {id, rows, value, label}, tools (html), change, run */
+function ide(host, o) {
+  host.innerHTML = `<div class="ide"><div class="bar1"><span class="proj"><i>${esc(o.title[0].toUpperCase())}</i>${esc(o.title)}</span>${o.tools}<div class="prog"></div></div>
+    <div class="mid ${o.many ? "two" : ""}">${o.many ? `<div class="tree isle"></div>` : ""}<div class="isle"><div class="tabs"></div><div class="edit"></div><div class="foot"><span class="pos">1:1</span><span>UTF-8</span><span>4 spaces</span></div></div></div>
+    ${o.input ? `<div class="stdin isle"><label for="${o.input.id}">${o.input.label}</label><textarea id="${o.input.id}" rows="${o.input.rows}" spellcheck="false">${esc(o.input.value)}</textarea></div>` : ""}<div class="slot" aria-live="polite"></div></div>`;
+  const edit = $(".edit", host); let panes = [], cur = 0;
+  const changed = () => o.change?.(api_.files());
+  const heads = () => {
+    $(".tabs", host).innerHTML = panes.map((p, i) => `<button class="tab ${i === cur ? "on" : ""}" data-i="${i}"><span class="ico">C</span><span class="${p.err ? "bad" : ""}">${p.name}.java</span></button>${o.many && p.name !== "Main" ? `<button class="x" data-del="${i}" aria-label="Delete ${p.name}.java">×</button>` : ""}`).join("") + (o.many ? `<button class="tab" data-new aria-label="New class">+ New class</button>` : "");
+    if (o.many) $(".tree", host).innerHTML = "<b>src</b>" + panes.map((p, i) => `<button class="${i === cur ? "on" : ""}" data-i="${i}"><span class="ico">C</span>${p.name}</button>`).join("");
+  };
+  const open = (i, focus) => { cur = i; panes.forEach((p, n) => p.el.hidden = n !== i); heads(); $(".tabs .on", host).scrollIntoView?.({ block: "nearest", inline: "nearest" }); panes[i].caret(); if (focus) panes[i].ta.focus({ preventScroll: true }); };
+  const make = (name, text) => {
+    const el = document.createElement("div"); el.className = "pane";
+    el.innerHTML = `<div class="gut"></div><div class="scroll"><div class="line" hidden></div><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="${esc(o.label)}, ${name}.java"></textarea></div>`;
+    edit.append(el);
+    const p = { name, el, ta: $("textarea", el), err: 0 }, { ta } = p; ta.value = text;
+    p.draw = () => {
+      $("pre", el).innerHTML = paint(ta.value);
+      $(".gut", el).innerHTML = ta.value.split("\n").map((l, i) => `<div class="${p.err === i + 1 ? "oops" : ""}">${i + 1}${/static\s+void\s+main\s*\(/.test(l) ? `<button data-run tabindex="-1" aria-label="Run">${PLAY}</button>` : ""}</div>`).join("");
+      p.caret();
+    };
+    p.caret = () => {
+      const before = ta.value.slice(0, ta.selectionStart).split("\n"), row = p.err || before.length, line = $(".line", el);
+      line.hidden = !p.err && document.activeElement !== ta; line.className = "line" + (p.err ? " err" : ""); line.style.top = 10 + (row - 1) * 24 + "px";
+      $(".gut .cur", el)?.classList.remove("cur"); $(".gut", el).children[before.length - 1]?.classList.add("cur");
+      if (panes[cur] === p) $(".pos", host).textContent = before.length + ":" + (before.at(-1).length + 1);
+    };
+    ta.addEventListener("input", () => { if (p.err) { p.err = 0; heads(); } p.draw(); suggest(p); changed(); });
+    for (const ev of ["keyup", "click", "focus"]) ta.addEventListener(ev, p.caret);
+    ta.addEventListener("blur", () => { p.caret(); setTimeout(shut, 150); });
+    ta.addEventListener("click", shut);
+    keys(p); return p;
+  };
+
+  /* suggestions */
+  let pop = null;
+  const shut = () => { pop?.el.remove(); pop = null; };
+  function suggest(p) {
+    shut();
+    const { ta } = p, a = ta.selectionStart, v = ta.value, word = v.slice(0, a).match(/[A-Za-z_]\w*$/)?.[0] || "";
+    if (a !== ta.selectionEnd || /\w/.test(v[a] || "")) return;
+    const dot = v[a - word.length - 1] === ".";
+    if (word.length < (dot ? 1 : 2)) return;
+    for (const m of v.matchAll(TOKEN)) { if (m.index >= a) break; if ((m[1] || m[2]) && a <= m.index + m[0].length) return; }
+    const mine = new Set(panes.flatMap((x) => (x === p ? v.slice(0, a - word.length) + " " + v.slice(a) : x.ta.value).replace(/\/\/.*|"(?:\\.|[^"\\\n])*"/g, "").match(/[A-Za-z_]\w{2,}/g) || []));
+    const all = new Map();
+    if (!dot) for (const s in SNIPPETS) all.set(s, SNIPPETS[s].split("\n")[0].replace("|", ""));
+    for (const n of mine) if (!KEYWORDS.split(" ").includes(n)) all.set(n, "in your code");
+    if (dot) METHODS.forEach((n) => all.set(n, "method")); else { TYPES.forEach((n) => all.set(n, "class")); KEYWORDS.split(" ").forEach((n) => all.set(n, "keyword")); }
+    const low = word.toLowerCase(), list = [...all].filter(([n]) => n.toLowerCase().startsWith(low));
+    if (!list.length || list.some(([n]) => n === word && !SNIPPETS[n])) return;
+    list.sort((x, y) => (y[0].startsWith(word) - x[0].startsWith(word)) || x[0].length - y[0].length); list.splice(7);
+    const rows = v.slice(0, a).split("\n"), g = document.createElement("canvas").getContext("2d"); g.font = getComputedStyle(ta).font;
+    const el = document.createElement("div"); el.className = "pop"; edit.append(el);
+    const x = $(".gut", p.el).offsetWidth + 12 + g.measureText("0").width * (rows.at(-1).length - word.length) - $(".scroll", p.el).scrollLeft;
+    el.style.top = 10 + rows.length * 24 + 3 + "px"; el.style.left = Math.max(4, Math.min(x, edit.clientWidth - 280)) + "px";
+    pop = { el, list, i: 0, word, p }; showPop();
+    el.addEventListener("mousedown", (e) => { e.preventDefault(); const d = e.target.closest("[data-n]"); if (d) { pop.i = +d.dataset.n; accept(); } });
+  }
+  const showPop = () => pop.el.innerHTML = pop.list.map(([n, w], i) => `<div class="${i === pop.i ? "on" : ""}" data-n="${i}">${esc(n)}<span>${esc(w)}</span></div>`).join("");
+  const type = (text) => document.execCommand("insertText", false, text);
+  function accept() { const { p, list, i, word } = pop, name = list[i][0]; shut(); fill(p, word, SNIPPETS[name] || name); }
+  function fill(p, word, text) {
+    const { ta } = p, a = ta.selectionStart, pad = ta.value.slice(ta.value.lastIndexOf("\n", a - 1) + 1, a).match(/^ */)[0];
+    ta.setSelectionRange(a - word.length, a);
+    text = text.replaceAll("\n", "\n" + pad); const c = text.indexOf("|");
+    type(text.replace("|", "")); if (c >= 0) ta.selectionStart = ta.selectionEnd = a - word.length + c;
+    shut(); p.caret();
+  }
+
+  function keys(p) {
+    const { ta } = p; let escaped = false;
+    ta.addEventListener("keydown", (e) => {
+      const { selectionStart: a, selectionEnd: b, value: v } = ta, from = v.lastIndexOf("\n", a - 1) + 1, ctrl = e.ctrlKey || e.metaKey;
+      const to = (v + "\n").indexOf("\n", b), stop = () => e.preventDefault();
+      if (pop) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { stop(); pop.i = (pop.i + (e.key === "ArrowDown" ? 1 : pop.list.length - 1)) % pop.list.length; return showPop(); }
+        if ((e.key === "Enter" && !ctrl) || e.key === "Tab") { stop(); return accept(); }
+        if (e.key === "Escape") { stop(); return shut(); }
+        if (/^(Arrow|Home|End|Page)/.test(e.key)) shut();
+      }
+      if (e.key === "Escape") { escaped = true; return; }            // Esc then Tab leaves the editor
+      if (e.key === "Tab" && !escaped) {
+        stop();
+        const word = v.slice(0, a).match(/\b[a-z]+$/)?.[0];
+        if (a === b && !e.shiftKey && Object.hasOwn(SNIPPETS, word)) fill(p, word, SNIPPETS[word]);
+        else if (a !== b && v.slice(a, b).includes("\n") || e.shiftKey) {
+          const lines = v.slice(from, b).split("\n").map((l) => e.shiftKey ? l.replace(/^ {1,4}/, "") : "    " + l).join("\n");
+          ta.setSelectionRange(from, b); lines ? type(lines) : document.execCommand("delete");
+          ta.setSelectionRange(a === b ? from + lines.length : from, from + lines.length);
+        } else type("    ");
+      } else if ((e.key === "Enter" && ctrl) || (e.key === "F10" && e.shiftKey)) { stop(); shut(); o.run(); }
+      else if (e.key === "Enter") {
+        stop(); const pad = v.slice(from, a).match(/^ */)[0];
+        if (v[a - 1] === "{" && v[b] === "}") { type("\n" + pad + "    \n" + pad); ta.selectionStart = ta.selectionEnd = a + pad.length + 5; }
+        else type("\n" + pad + (v[a - 1] === "{" ? "    " : ""));
+      } else if (ctrl && e.code === "Slash") {
+        stop(); const lines = v.slice(from, to).split("\n"), off = lines.every((l) => /^\s*\/\/|^\s*$/.test(l));
+        ta.setSelectionRange(from, to); type(lines.map((l) => off ? l.replace(/^(\s*)\/\/ ?/, "$1") : l.trim() ? l.replace(/^(\s*)/, "$1// ") : l).join("\n"));
+      } else if (ctrl && e.code === "KeyD") {
+        stop(); const line = v.slice(from, to); ta.setSelectionRange(to, to); type("\n" + line); ta.selectionStart = ta.selectionEnd = a + line.length + 1;
+      } else if (!ctrl && !e.altKey && e.key.length === 1 && a === b) {
+        const shutBy = { "(": ")", "[": "]", "{": "}", '"': '"', "'": "'" }[e.key], quote = e.key === '"' || e.key === "'", row = v.slice(from, to), n = (c) => row.split(c).length;
+        if (v[a] === e.key && (quote || e.key === "}" || (e.key === ")" && n("(") <= n(")")) || (e.key === "]" && n("[") <= n("]")))) { stop(); ta.selectionStart = ta.selectionEnd = a + 1; }
+        else if (shutBy && /^[\s)\]};,]?$/.test(v[a] || "") && !(quote && (/[\w"'\\]/.test(v[a - 1] || "") || n(e.key) % 2 === 0)) && !/\/\//.test(v.slice(from, a))) { stop(); type(e.key + shutBy); ta.selectionStart = ta.selectionEnd = a + 1; shut(); p.caret(); }
+        else if (e.key === "}" && a > from && !v.slice(from, a).trim()) { stop(); ta.setSelectionRange(Math.max(from, a - 4), a); type("}"); }
+      } else if (e.key === "Backspace" && a === b && a && ["()", "[]", "{}", '""', "''"].includes(v.slice(a - 1, a + 1))) { stop(); ta.setSelectionRange(a - 1, a + 1); document.execCommand("delete"); }
+      if (e.key !== "Shift") escaped = false;
+    });
+  }
+
+  const jump = (name, line) => {
+    const i = Math.max(0, panes.findIndex((p) => p.name === name)), p = panes[i], rows = p.ta.value.split("\n");
+    const at = rows.slice(0, line - 1).join("\n").length + (line > 1 ? 1 : 0); open(i); p.ta.focus(); p.ta.setSelectionRange(at, at); p.caret();
+  };
+  const add = (name, text) => { panes.push(make(name, text)); panes.at(-1).draw(); };
+  host.onclick = (e) => {
+    const t = e.target.closest("[data-i],[data-del],[data-new],[data-run],[data-line]"); if (!t) return;
+    if (t.dataset.i) open(+t.dataset.i, true);
+    else if ("run" in t.dataset) o.run();
+    else if (t.dataset.line) jump(t.dataset.file, +t.dataset.line);
+    else if (t.dataset.del) {
+      const p = panes[+t.dataset.del];
+      if (!p.ta.value.trim() || confirm(`Delete ${p.name}.java and its code?`)) { p.el.remove(); panes = panes.filter((x) => x !== p); open(Math.min(cur, panes.length - 1)); changed(); }
+    } else {
+      const box = document.createElement("input"); box.placeholder = "Class name"; box.setAttribute("aria-label", "New class name"); t.replaceWith(box); box.focus();
+      box.onkeydown = (k) => {
+        if (k.key === "Escape") heads();
+        if (k.key !== "Enter") return;
+        const n = box.value.trim().replace(/\.java$/, "");
+        if (!/^[A-Z]\w*$/.test(n) || panes.some((p) => p.name === n)) { box.style.animation = "none"; void box.offsetWidth; box.style.animation = "shake .3s"; return; }
+        add(n, `public class ${n} {\n    \n}`); open(panes.length - 1, true); changed();
+      };
+      box.onblur = () => setTimeout(heads, 100);
+    }
+  };
+  const api_ = {
+    files: () => panes.map((p) => [p.name, p.ta.value]),
+    joined: () => o.many ? combine(api_.files()) : { code: panes[0].ta.value, at: (n) => ["Main", n] },
+    get: () => api_.joined().code,
+    setFiles: (files, keep) => { const was = panes[cur]?.name; panes.forEach((p) => p.el.remove()); panes = []; files.forEach((f) => add(...f)); open(Math.max(0, keep ? panes.findIndex((p) => p.name === was) : 0)); changed(); },
+    set: (v) => { panes[0].ta.value = v; panes[0].err = 0; panes[0].draw(); heads(); changed(); },
+    add: (files) => { files.forEach(([n, t]) => panes.some((p) => p.name === n) || add(n, t)); open(panes.findIndex((p) => p.name === files[0][0])); changed(); },
+    has: (name) => panes.some((p) => p.name === name || new RegExp(`\\bclass\\s+${name}\\b`).test(p.ta.value)),
+    busy: (on) => { $(".ide", host).classList.toggle("running", on); },
+    clear: () => { $(".slot", host).innerHTML = ""; panes.forEach((p) => { if (p.err) { p.err = 0; p.draw(); } }); heads(); },
+    console: (r, at) => {
+      api_.clear(); let first = null;
+      const link = (n) => { const [f, l] = at(+n); first ??= [f, l]; return `<a data-file="${f}" data-line="${l}">${f}.java:${l}</a>`; };
+      const body = esc(r.out).trimEnd().split("\n").map((l) => {
+        const bad = r.status !== "ok" && /^Line \d+:|^Exception|^Caused by|^\tat /.test(l);
+        l = l.replace(/^Line (\d+)/, (m, n) => r.status === "compile" ? link(n) : m).replace(/\(Main\.java:(\d+)\)/g, (m, n) => `(${link(n)})`);
+        return bad ? `<span class="red">${l}</span>` : l;
+      }).join("\n");
+      const end = { ok: "Process finished with exit code 0", error: "Process finished with exit code 1", timeout: "Stopped after 10 seconds", compile: "Build failed" }[r.status];
+      $(".slot", host).innerHTML = `<div class="cons isle"><header>${r.status === "compile" ? "Build" : "Run"}<span>Main</span></header><pre>${body}${body ? "\n\n" : ""}<span class="${r.status === "ok" ? "exit" : "red"}">${end}</span></pre></div>`;
+      if (first && r.status !== "ok") { const i = panes.findIndex((p) => p.name === first[0]); if (i >= 0) { panes[i].err = first[1]; panes[i].draw(); open(i); } }
+    },
+  };
+  o.files.forEach((f) => add(...f)); open(o.start ? Math.max(0, panes.findIndex((p) => p.name === o.start)) : 0);
+  return api_;
+}
+
+/* ---------- motion ---------- */
+const STILL = matchMedia("(prefers-reduced-motion: reduce)");
+function countUp(el) {
+  const n = +el.textContent; if (STILL.matches || !n) return;
+  const t0 = performance.now(), f = (t) => { const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1 && el.isConnected) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+function snow(cv) {
+  if (STILL.matches) return;
+  const g = cv.getContext("2d"), bits = Array.from({ length: 55 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, s: .02 + Math.random() * .035, w: Math.random() * 6 })); let was = 0;
+  const f = (t) => {
+    if (!cv.isConnected) return; requestAnimationFrame(f);
+    const dt = Math.min(.05, (t - was) / 1000); was = t; if (scrollY > cv.clientHeight) return;
+    if (cv.width !== cv.clientWidth) cv.width = cv.clientWidth; if (cv.height !== cv.clientHeight) cv.height = cv.clientHeight;
+    g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = "#ffffffe0"; g.beginPath();
+    for (const b of bits) { b.y += b.s * b.r * dt; if (b.y > 1.02) { b.y = -.02; b.x = Math.random(); } const x = (b.x + Math.sin(t / 2200 + b.w) * .012) * cv.width, y = b.y * cv.height; g.moveTo(x + b.r, y); g.arc(x, y, b.r, 0, 7); }
+    g.fill();
+  };
+  requestAnimationFrame(f);
+}
+/* Full-screen reactions. yes: snowflakes fly out. no: the ice cracks from where you clicked. big: a finished lesson. */
+let row = 0, reactTimer;
+function react(kind, from, text, sub = "") {
+  $("#react")?.remove(); clearTimeout(reactTimer);
+  const life = kind === "big" ? 2700 : 1750, box = document.createElement("div");
+  box.id = "react"; box.className = kind; box.setAttribute("aria-hidden", "true");
+  box.innerHTML = `<canvas></canvas><div class="pal">${mochi(kind === "no" ? "worry" : "happy")}</div><div class="say">${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+  document.body.append(box); reactTimer = setTimeout(() => box.remove(), life);
+  if (STILL.matches) return;
+  const cv = $("canvas", box), g = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, b = from.getBoundingClientRect(), t0 = performance.now();
+  const x = Math.min(W - 20, Math.max(20, b.left + Math.min(b.width / 2, 320))), y = Math.min(H - 40, Math.max(40, b.top + b.height / 2)), R = Math.random;
+  const loop = (draw) => { const f = (t) => { if (!box.isConnected) return; const p = Math.max(0, t - t0); g.clearRect(0, 0, W, H); draw(p / 1000, p / life); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  if (kind === "no") {
+    const main = $("#main"); main.classList.remove("jolt"); main.getBoundingClientRect(); main.classList.add("jolt"); setTimeout(() => main.classList.remove("jolt"), 400);
+    const n = 11, reach = Math.min(560, Math.hypot(W, H) * .42), arms = Array.from({ length: n }, (_, i) => {
+      let a = (i + R() * .6) / n * Math.PI * 2, px = x, py = y; const len = reach * (.55 + R() * .45), pts = [[x, y]];
+      for (let k = 0; k < 7; k++) { const d = a + (R() - .5) * .75; px += Math.cos(d) * len / 7; py += Math.sin(d) * len / 7; pts.push([px, py]); }
+      return pts;
+    });
+    const lines = [...arms]; arms.forEach((p, i) => { const q = arms[(i + 1) % n]; [2, 4].forEach((k) => R() < .7 && lines.push([p[k], q[k]])); });
+    const bits = Array.from({ length: 34 }, () => { const a = R() * 6.28, v = 90 + R() * 330; return { vx: Math.cos(a) * v, vy: Math.sin(a) * v - 130, r: 5 + R() * 11, w: R() * 6, s: (R() - .5) * 9 }; });
+    return loop((s, p) => {
+      const grow = Math.min(1, s / .2), fade = Math.min(1, (1 - p) * 2.6);
+      g.lineJoin = "round"; g.lineCap = "round";
+      for (const [c, w, off] of [["#5d9fd3", 3.4, 0], ["#fff", 1.4, 1.3]]) {
+        g.strokeStyle = c; g.globalAlpha = fade * .85;
+        lines.forEach((pts, i) => {
+          const arm = i < n, k = arm ? grow * (pts.length - 1) : Math.max(0, Math.min(1, (s - .13) / .12)); if (!k) return;
+          g.lineWidth = arm ? w : w * .7; g.beginPath(); g.moveTo(pts[0][0] + off, pts[0][1] + off);
+          for (let m = 1; m < pts.length; m++) { const u = Math.min(1, k - m + 1); if (u <= 0) break; g.lineTo(pts[m - 1][0] + (pts[m][0] - pts[m - 1][0]) * u + off, pts[m - 1][1] + (pts[m][1] - pts[m - 1][1]) * u + off); }
+          g.stroke();
+        });
+      }
+      g.globalAlpha = Math.max(0, 1 - s / 1.2); g.fillStyle = "#cfe7fa"; g.strokeStyle = "#7fb4de"; g.lineWidth = 1;
+      for (const b of bits) { g.save(); g.translate(x + b.vx * s, y + b.vy * s + 520 * s * s); g.rotate(b.w + b.s * s); g.beginPath(); g.moveTo(-b.r, b.r * .5); g.lineTo(b.r * .2, -b.r); g.lineTo(b.r, b.r * .6); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+    });
+  }
+  const big = kind === "big", tint = ["#f79a34", "#8cc3f3", "#1a5f9e", "#5fb0ee", "#1a7450", "#f2661f"];
+  const flake = new Path2D(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, c = Math.cos(a), d = Math.sin(a), at = (u, v) => [c * u - d * v, d * u + c * v]; flake.moveTo(0, 0); flake.lineTo(...at(10, 0)); flake.moveTo(...at(9, 3.4)); flake.lineTo(...at(5.6, 0)); flake.lineTo(...at(9, -3.4)); }
+  const starts = big ? [[0, H, -1.05], [W, H, -2.09], [x, y, -Math.PI / 2]] : [[x, y, -Math.PI / 2]];
+  const bits = starts.flatMap(([sx, sy, aim], n) => Array.from({ length: 58 }, (_, i) => { const a = aim + (R() - .5) * (big && n < 2 ? .85 : 3.6), v = big && n < 2 ? H * (.75 + R() * .85) : 170 + R() * 480; return { x: sx, y: sy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: .7 + R() * 1.1, c: tint[i % 6], w: R() * 6, s: (R() - .5) * 7, flat: i % 3 === 0 }; }));
+  loop((s, p) => {
+    for (const d of big ? [0, .16, .32] : [0, .1]) { const q = (s - d) / .75; if (q <= 0 || q >= 1) continue; g.globalAlpha = (1 - q) * .7; g.strokeStyle = d ? "#8cc3f3" : "#f79a34"; g.lineWidth = 9 * (1 - q) + 1; g.beginPath(); g.arc(x, y, (big ? 460 : 260) * (1 - (1 - q) ** 3), 0, 7); g.stroke(); }
+    g.globalAlpha = Math.min(1, (1 - p) * 2.6); g.lineCap = "round";
+    for (const b of bits) { const k = (1 - Math.exp(-1.5 * s)) / 1.5; g.save(); g.translate(b.x + b.vx * k * 1.35, b.y + b.vy * k * 1.35 + 190 * s * s); g.rotate(b.w + b.s * s); g.scale(b.r, b.r); if (b.flat) { g.fillStyle = b.c; g.fillRect(-4, -2.6, 8, 5.2); } else { g.strokeStyle = b.c; g.lineWidth = 1.9; g.stroke(flake); } g.restore(); }
+  });
+}
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+/* ---------- running ---------- */
+const TIPS = [
+  [/';' expected/, "A semicolon is missing, usually at the end of that line or the one before it."],
+  [/reached end of file/, "A closing } is missing. Count your opening and closing braces."],
+  [/unclosed string literal/, "A text is missing its closing \" sign."],
+  [/cannot find symbol[\s\S]*symbol:\s*class (Scanner|List|ArrayList|Map|HashMap|TreeMap|Set|HashSet|Deque|ArrayDeque|Arrays|Collections)/, "This class needs an import at the top of the file. import java.util.*; covers it."],
+  [/cannot find symbol/, "Java does not know this name. Check the spelling, the capital letters, and that it was created earlier in the same block."],
+  [/lossy conversion/, "You are putting a decimal into a whole-number box. Use a double, or cast with (int)."],
+  [/incompatible types/, "The value does not fit the type of the variable or the return type."],
+  [/missing return statement/, "Some path through this method ends without returning a value."],
+  [/might not have been initialized/, "Give the variable a value before you use it."],
+  [/already defined/, "This name already exists here. To change a variable, leave out its type."],
+  [/non-static .* cannot be referenced/, "Main is static, so it needs an object first, or the member must be static."],
+  [/unreported exception/, "This is a checked exception. Catch it, or add throws to the method."],
+  [/not abstract and does not override/, "The class must write every abstract method it promised."],
+  [/weaker access/, "Add public to this method, because interface methods are public."],
+  [/illegal start of|class, interface, enum, or record expected|not a statement/, "Something is out of place. Look for an extra or missing { } or ( ) just before this line."],
+  [/InputMismatchException|NoSuchElementException/, "The program tried to read input that was not there, or was of another type. Check the Input box."],
+  [/ArrayIndexOutOfBounds|StringIndexOutOfBounds|IndexOutOfBounds/, "A position is outside the data. The last valid position is the size minus 1."],
+  [/NullPointerException/, "You used a variable that points to nothing (null)."],
+  [/StackOverflowError/, "A method keeps calling itself. Check the base case."],
+  [/NumberFormatException/, "This text is not a valid number."],
+  [/ArithmeticException/, "An int was divided by zero."],
+];
+const tip = (text) => TIPS.find(([re]) => re.test(text))?.[1];
+async function run(code, input) {
+  // Everything runs as one file, where only Main may be public. School code uses "public class Item".
+  code = code.replace(/^public(\s+(?:abstract\s+|final\s+)?(?:class|interface|enum|record)\s+(?!Main\b))/gm, "$1");
+  const raw = await runJava(code, input || ""), i = raw.indexOf("\n");
+  return { status: raw.slice(0, i), out: raw.slice(i + 1).replace(/\r/g, "") };
+}
+/* Side project checks: the learner's Main steps aside and a hidden Main tests each requirement. */
+async function probe(code, lines) {
+  const mine = code.replace(/\b(public\s+)?class\s+Main\b/, "class LearnerMain").replace(/\bMain\./g, "LearnerMain.").trimEnd();
+  const r = await run(mine + `
+public class Main {
+  static void t(String n, boolean ok) { System.out.println("\\n@@" + (ok ? 1 : 0) + n); }
+  static String cap(Runnable r) {
+    java.io.PrintStream old = System.out; java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+    System.setOut(new java.io.PrintStream(b, true));
+    try { r.run(); } finally { System.setOut(old); }
+    return b.toString();
+  }
+  public static void main(String[] args) {
+${lines}
+  }
+}`);
+  const last = mine.split("\n").length;
+  if (r.status === "compile" && [...r.out.matchAll(/^Line (\d+):/gm)].every((m) => +m[1] > last)) {
+    const names = [...new Set([...r.out.matchAll(/symbol:\s*(.+)/g)].map((m) => m[1].trim()))];
+    return { missing: names.length ? names : [r.out.split("\n")[0].replace(/^Line \d+: /, "")] };
+  }
+  const list = [...r.out.matchAll(/^@@([01])(.*)$/gm)].map((m) => [m[2], m[1] === "1"]);
+  return { r, list };
+}
+async function playGame(code, tests) {
+  const list = [];
+  for (const [name, start, action, lose] of tests) {
+    const r = await run(code, [...start, ...Array(300).fill(action)].join("\n") + "\n");
+    if (r.status !== "ok") return { r, list };
+    const over = /game over/i.test(r.out);
+    list.push([name, r.out.trim().length > 40 && over === lose]);
+  }
+  return { r: { status: "ok" }, list };
+}
+const checklist = (list) => `<ul class="checks">${list.map(([n, ok], i) => `<li style="--i:${i}" class="${ok ? "yes" : "no"}"><b>${ok ? "Works" : "Not yet"}</b> ${esc(n)}</li>`).join("")}</ul>`;
+/* Cuts one program into its top-level classes, so each can be its own file. */
+function splitClasses(code) {
+  const blank = code.replace(/\/\/.*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) => m.replace(/[^\n]/g, " "));
+  const files = []; let depth = 0, from = 0;
+  for (let i = 0; i < blank.length; i++) {
+    if (blank[i] === "{") depth++;
+    if (blank[i] === "}" && --depth === 0) {
+      const name = blank.slice(from, i).match(/\b(?:class|interface|enum|record)\s+(\w+)/)?.[1];
+      if (name) files.push([name, code.slice(from, i + 1).replace(/^\s*import .*;[ \t]*$/gm, "").trim()]);
+      from = i + 1;
+    }
+  }
+  const imports = (code.match(/^\s*import .*;/gm) || []).map((s) => s.trim());
+  return files.map(([n, c]) => {
+    const need = imports.filter((s) => s.includes("*") || new RegExp("\\b" + s.match(/(\w+);/)[1] + "\\b").test(c));
+    return [n, (need.length ? need.join("\n") + "\n\n" : "") + c + "\n"];
+  });
+}
+const tidy = (s) => s.replace(/\r/g, "").split("\n").map((l) => l.trimEnd()).join("\n").trimEnd();
+function show(box, r, ed) {
+  const help = r.status === "ok" ? "" : r.status === "timeout" ? "There is probably a loop that never ends." : tip(r.out);
+  const title = { compile: "It does not compile yet. ", error: "The program crashed. ", timeout: "Stopped after 10 seconds. " }[r.status] || "";
+  ed.console(r, ed.joined().at);
+  box.innerHTML = title ? `<div class="note bad"><b>${title}</b>${esc(help || "The first red line says where the problem is.")}</div>` : "";
+}
+async function busy(btn, job, ed) {
+  if (btn.disabled) return;
+  const label = $("span", btn) || btn, text = label.textContent;
+  btn.disabled = true; label.textContent = engineReady ? "Running..." : "Starting Java..."; ed?.busy(true);
+  try { await job(); alertBar(""); } catch (e) { console.error(e); alertBar(OFF); }
+  btn.disabled = false; label.textContent = text; ed?.busy(false);
+  for (const [box, q] of [["#out", "Why did this happen? Help me find the problem in my code."], ["#exout", "Why did the example code stop working?"]]) {
+    const bad = $(box + " .note.bad");
+    if (bad && !$("[data-ask]", bad)) mood("worry", 5000), btn.id === "check" && react("no", bad, pick(["Not yet", "So close", "Try again"])), bad.insertAdjacentHTML("beforeend", `<div class="row" style="margin-top:12px"><button class="btn" data-ask="${q}">Ask Mochi</button></div>`);
+  }
+}
+
+/* ---------- pages ---------- */
+function drawNav(here) {
+  $("#nav").classList.remove("open");
+  $("#nav").innerHTML = `<div class="row" style="justify-content:space-between"><button class="home-link" style="width:auto" data-go="">Learn Java</button><button class="btn" id="menu">Lessons</button></div>
+    <div class="small">${CORE.filter((l) => P.done[l.id]).length} of ${CORE.length} lessons done</div><div class="units">` + COURSE.map((u) => `
+    <details ${u.lessons.some((l) => l.id === (here || next()?.id)) ? "open" : ""}><summary>${u.name}<span>${doneIn(u)}/${u.lessons.length}</span></summary>
+    ${u.lessons.map((l) => `<button class="les ${P.done[l.id] ? "done" : ""} ${l.id === here ? "here" : ""}" data-go="${l.id}" ${l.id === here ? 'aria-current="page"' : ""}><span class="dot">${CHECK}</span>${l.title}</button>`).join("")}</details>`).join("") + "</div>";
+  $("#menu").onclick = () => $("#nav").classList.toggle("open");
+}
+
+/* ---------- pictures ---------- */
+const pine = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v10h-6z" fill="#3b4f66"/><path d="M0-62 20-30H11L27-4H-27L-11-30H-20Z" fill="#23577f"/><path d="M0-62 20-30H11L27-4H4Z" fill="#17405f"/><path d="M0-62-20-30-8-34 0-28 6-35Z" fill="#fff"/></g>`;
+const tent = (on) => { const [a, b, c, d] = on ? ["#ffb765", "#dd7a22", "#5b2c08", "#ffe3bd"] : ["#c3d8eb", "#8fb1d0", "#54779a", "#e4eff9"];
+  return `<path d="M-28 1H38L66 8H-8Z" fill="#9dc2e2" opacity=".6"/><path d="M-6-40 20-36 40 1H15Z" fill="${b}"/><path d="M-6-40 15 1H-28Z" fill="${a}"/><path d="M-6-29 5 1H-17Z" fill="${c}"/><path d="M-6-29-17 1H-23Z" fill="${d}"/><path d="M-6-40-9-46M20-36 23-42" stroke="#6b4527" stroke-width="2.5" stroke-linecap="round"/><path d="M-6-41 20-37 25-28 19-30 14-26 7-31 1-28Z" fill="#fff"/><path d="M-32 3q8-6 18-2t22 0 20 0 18 3z" fill="#fff"/>`; };
+const fire = (x) => `<g transform="translate(${x} 1)"><circle class="camp-spot" cy="-8" r="19" fill="#ffc163" opacity=".45"/><path d="M-9 1 8-4M9 1-8-4" stroke="#6b4527" stroke-width="4" stroke-linecap="round"/><g class="flame"><path d="M0-24C3-17 9-14 7-6 5-1-5-1-7-6-8-12-2-15 0-24Z" fill="#f2661f"/><path d="M0-14C2-10 4-9 3-5 2-2-2-2-3-5-4-8-1-10 0-14Z" fill="#ffd36b"/></g></g>`;
+const flagAt = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})" pointer-events="none"><g class="flag"><path d="M0 0V-46" stroke="#0e2a43" stroke-width="4" stroke-linecap="round"/><path class="cloth" d="M2-46C14-52 22-40 36-46V-24C22-18 14-30 2-24Z" fill="#f2661f"/></g></g>`;
+const LEGS = [
+  { d: "M722 584C800 594 880 596 960 591", x: 690, y: 580, side: -1 },
+  { d: "C1070 586 1206 582 1168 510", x: 1034, y: 573, side: -1 },
+  { d: "C1130 474 940 496 884 458", x: 1226, y: 512, side: 1 },
+  { d: "C822 414 1000 428 1090 412S1240 372 1160 352S1050 358 1012 332", x: 822, y: 450, side: -1 },
+  { d: "C974 298 1010 294 1060 290S1170 284 1180 252", x: 944, y: 330, side: -1 },
+  { d: "C1190 212 1120 222 1080 205S1070 160 1129 99", x: 1226, y: 250, side: 1 },
+];
+const TRAIL = LEGS.map((l) => l.d).join("");
+const mountain = () => `<svg id="map" viewBox="0 0 1600 620" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A mountain trail with one stop for each lesson">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcef7"/><stop offset="1" stop-color="#ffeedd"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#fff3da" stop-opacity=".9"/><stop offset=".35" stop-color="#ffeccb" stop-opacity=".4"/><stop offset="1" stop-color="#ffeccb" stop-opacity="0"/></radialGradient><linearGradient id="sunface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6df"/><stop offset="1" stop-color="#ffdca6"/></linearGradient>
+  <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3f1fd"/></linearGradient>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db8de"/><stop offset="1" stop-color="#b9d7f0"/></linearGradient></defs>
+  <path d="M0 0h1600v620H0z" fill="url(#sky)"/>
+  <g class="sun"><circle cx="806" cy="178" r="210" fill="url(#halo)"/><circle cx="806" cy="178" r="42" fill="url(#sunface)"/></g>
+  <g class="cloud b" fill="#fff"><path d="M762 226a13 13 0 0 1 24-9 19 19 0 0 1 36 2 13 13 0 0 1 22 7h22a7 7 0 0 1 0 14H752a7 7 0 0 1 10-14Z" opacity=".95"/><path d="M752 233h122a7 7 0 0 1-8 7H752a5 5 0 0 1 0-7Z" fill="#dcebf9"/></g>
+  <g class="cloud" fill="#fff" opacity=".8"><path d="M1290 150a22 22 0 0 1 40-14 30 30 0 0 1 56 6 20 20 0 0 1 16 34H1284a14 14 0 0 1 6-26Z"/></g><g class="cloud b" fill="#fff" opacity=".7"><path d="M560 128a16 16 0 0 1 30-10 22 22 0 0 1 42 5 14 14 0 0 1 10 25H556a10 10 0 0 1 4-20Z"/></g>
+  <path d="M0 452 130 372 220 412 350 318 470 408 560 352 690 432 800 366 920 440 1240 330 1370 236 1480 312 1600 262V620H0Z" fill="#c3ddf3"/>
+  <path d="M350 318 470 408 430 470 385 400ZM1370 236 1480 312 1460 420 1400 330ZM130 372 220 412 190 460Z" fill="#a9cbe8"/>
+  <path d="M0 520 160 452 270 492 400 420 520 486 640 446 780 520V620H0Z" fill="#a4c8e7"/><path d="M400 420 520 486 500 560 440 500ZM160 452 270 492 230 540Z" fill="#8bb4d9"/>
+  <path d="M540 620 690 512 790 444 868 340 950 268 1034 168 1130 84 1200 158 1262 214 1336 326 1440 398 1600 520V620Z" fill="url(#lit)"/>
+  <path d="M1130 84 1200 158 1262 214 1336 326 1440 398 1600 520V620H1236L1262 520 1216 446 1246 356 1204 292 1218 214 1160 158Z" fill="url(#shade)"/>
+  <path d="M868 340 900 346 884 384 856 390 838 376ZM1034 168 1064 176 1046 214 1014 222 996 212ZM716 494 764 480 746 530 706 536 690 512Z" fill="#7ea6ca"/>
+  <path d="M1262 214 1290 290 1336 326ZM1336 326 1352 420 1440 398ZM1300 460 1380 540 1330 560Z" fill="#6d98bf"/>
+  <path d="M0 590C180 528 380 560 600 590S1100 560 1600 588V620H0Z" fill="#fff"/><path d="M0 606C300 566 560 612 820 608S1300 590 1600 606V620H0Z" fill="#d6e9f9"/>
+  ${pine(440, 592, 1)}${pine(484, 598, .76)}${pine(392, 596, .7)}${pine(1330, 588, 1.05)}${pine(1382, 596, .8)}${pine(1468, 592, 1.2)}${pine(1525, 600, .85)}${pine(250, 580, .8)}${pine(206, 586, .6)}
+  <path d="${TRAIL}" transform="translate(0 2.5)" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="trail" d="${TRAIL}" fill="none" stroke="#b5d2ec" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${TRAIL}" transform="translate(0 2)" fill="none" stroke="#cfe3f5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="walked" d="${TRAIL}" fill="none" stroke="#f79a34" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="stops"></g></svg>`;
+let climbed = false;
+function drawTrail(here) {
+  // Every unit has its own stretch of trail, so each camp sits beside a bend.
+  const units = COURSE.filter((u) => !u.side), path = $("#trail"), NS = "http://www.w3.org/2000/svg", dist = [];
+  let end = 0, sofar = "";
+  units.forEach((u, n) => {
+    sofar += LEGS[n].d; const t = document.createElementNS(NS, "path"); t.setAttribute("d", sofar);
+    const from = end, len = t.getTotalLength() - from, c = u.lessons.length; end += len;
+    u.lessons.forEach((l, j) => dist.push(from + len * (n === units.length - 1 ? (j + .5) / (c - .5) : (j + .5) / c)));
+  });
+  const at = (i) => path.getPointAtLength(dist[i]), now = here ? CORE.indexOf(here) : CORE.length - 1, me = at(now), reached = CORE[now].unit;
+  const camps = units.map((u, n) => {
+    const { x, y, side } = LEGS[n], on = COURSE.indexOf(u) <= reached, name = esc(u.name), w = u.name.length * 7.5 + 58, sx = side < 0 ? -46 - w : 58;
+    return `<g class="node camp" data-go="${(u.lessons.find((l) => !P.done[l.id]) || u.lessons[0]).id}" transform="translate(${x} ${y})">
+      <path d="M${sx + w / 2 - 2} -26h5V2h-5z" fill="#6b4527"/><path d="M${sx + w / 2 - 14} 2q16-8 34 0z" fill="#fff"/>
+      <g class="board"><rect x="${sx}" y="-48" width="${w}" height="28" rx="6" fill="${on ? "#12304c" : "#5b7c9b"}"/><path d="M${sx + 6}-48q${w * .2}-7 ${w * .42} -2t${w * .5} 2z" fill="#fff"/>
+      <text x="${sx + 12}" y="-28.5">${name}</text><text x="${sx + w - 12}" y="-28.5" text-anchor="end" class="num">${doneIn(u)}/${u.lessons.length}</text></g>
+      <g transform="scale(1.2)">${tent(on)}</g>${COURSE.indexOf(u) === reached ? fire(side < 0 ? (n === 1 ? 62 : -48) : -50) : ""}</g>`;
+  }).join("");
+  const stops = CORE.map((l, i) => {
+    const p = at(i), done = P.done[l.id], fill = done ? "#f2661f" : "#fff", ink = done ? "#fff" : "#6d98bf";
+    return `<g class="node stop-pt" data-go="${l.id}" data-name="${esc(l.title)}" transform="translate(${p.x} ${p.y})"><circle r="13" fill="transparent"/><g class="pt">${l.project
+      ? `<path d="M0-13 11.5-6.500V6.500L0 13-11.5 6.500V-6.500Z" fill="${done ? "#f2661f" : "#1a5f9e"}" stroke="#fff" stroke-width="2.5"/><path d="M0-6 1.8-2 6-1.7 2.8 1.1 3.8 5.3 0 3-3.8 5.3-2.8 1.1-6-1.7-1.8-2Z" fill="#fff"/>`
+      : done ? `<circle r="7" fill="${fill}" stroke="#fff" stroke-width="2"/><path d="M-3 .2-.8 2.4 3.2-2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<circle r="4.5" fill="${fill}" stroke="${ink}" stroke-width="2"/>`}</g></g>`;
+  }).join("");
+  $("#stops").innerHTML = camps + stops + `<g id="me"><circle class="ring" r="10" fill="none" stroke="#f2661f" stroke-width="3"/>${flagAt(0, -4)}</g><g id="tip" hidden pointer-events="none"></g>`;
+
+  $("#stops").onpointerover = (e) => {
+    const s = e.target.closest("[data-name]"), tip = $("#tip"); tip.toggleAttribute("hidden", !s); if (!s) return;
+    const p = at(CORE.indexOf(byId[s.dataset.go])), w = s.dataset.name.length * 7.7 + 24;
+    // Low on the mountain there is no room below, so the name goes above (and above the flag, if it stands there).
+    const up = p.y > 555, mine = CORE.indexOf(byId[s.dataset.go]) === now;
+    tip.setAttribute("transform", `translate(${p.x} ${p.y + (up ? (mine ? -92 : -45) : 17)})`);
+    tip.innerHTML = `<path d="${up ? "M-7 27 0 35 7 27Z" : "M-7 1 0-7 7 1Z"}" fill="#12304c"/><rect x="${-w / 2}" width="${w}" height="28" rx="7" fill="#12304c"/><text text-anchor="middle" y="19">${esc(s.dataset.name)}</text>`;
+  };
+  $("#stops").onpointerleave = () => $("#tip").setAttribute("hidden", "");
+
+  // Climb from where the learner last saw the flag to where it belongs now.
+  let from = now; try { from = Math.min(now, +(localStorage.getItem("climb") ?? 0)); localStorage.setItem("climb", now); } catch {}
+  if (!climbed && from === now) from = Math.max(0, now - 5);
+  climbed = true;
+  const walked = $("#walked"), place = (i) => {
+    const a = Math.floor(i), d = dist[a] + (i - a) * ((dist[a + 1] ?? dist[a]) - dist[a]), q = path.getPointAtLength(d);
+    $("#me").setAttribute("transform", `translate(${q.x} ${q.y})`); walked.style.strokeDasharray = `${d} ${end * 2}`; walked.style.display = i ? "" : "none";
+  };
+  if (STILL.matches || from === now) place(now);
+  else {
+    place(from); const t0 = performance.now() + 350, ms = Math.min(2200, 700 + (now - from) * 120);
+    const f = (t) => { if (!path.isConnected) return; const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2; place(from + (now - from) * e); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+  // Medium windows show the whole climb under the text. Small screens look at the part of the mountain the learner is on.
+  const map = $("#map");
+  if (innerWidth >= 800 && innerWidth < 1360) {
+    const fit = () => {
+      if (innerWidth < 800 || innerWidth >= 1360) return;
+      const w = Math.min(1600, Math.max(1030, 620 * map.clientWidth / map.clientHeight));
+      map.setAttribute("viewBox", `${Math.min(1600 - w, 985 - w / 2)} 0 ${w} 620`);
+    };
+    map.setAttribute("preserveAspectRatio", "xMidYMax slice"); fit();
+    new ResizeObserver(fit).observe(map);
+  } else if (innerWidth < 800) {
+    const w = innerWidth < 561 ? 560 : 900, h = w === 560 ? 480 : 620;
+    $("#map").setAttribute("viewBox", `${Math.min(1600 - w, Math.max(395, me.x - w * .52))} ${Math.min(620 - h, Math.max(0, me.y - h * .6))} ${w} ${h}`);
+    $("#map").setAttribute("preserveAspectRatio", "xMidYMax slice");
+  }
+}
+/* The castle at night. The moon is on the right, so every right side is lit. */
+const castle = (() => {
+  const win = (x, y, r = 6) => `<path d="M${x - r - 2.5} ${y}a${r + 2.5} ${r + 2.5} 0 0 1 ${2 * r + 5} 0v${r * 2.4 + 2}h${-2 * r - 5}z" fill="#1c3f61"/><path class="lamp" d="M${x - r} ${y}a${r} ${r} 0 0 1 ${2 * r} 0v${r * 2.4}h${-2 * r}z" fill="url(#lampglow)"/><path d="M${x} ${y - r}v${r * 3.4}M${x - r} ${y + r * .8}h${2 * r}" stroke="#7a4310" stroke-width="1.4"/>`;
+  const teeth = (x, y, w, n, fill) => { const t = w / (2 * n - 1); return Array.from({ length: n }, (_, i) => `<path d="M${x + 2 * i * t} ${y}v-9h${t}v9z" fill="${fill}"/><path d="M${x + 2 * i * t - .8} ${y - 8}q${t / 2 + .8}-5 ${t + 1.6} 0z" fill="#eef6fd"/>`).join(""); };
+  const stones = (list) => `<g fill="#1f4a70" opacity=".45">${list.map(([x, y, w = 9]) => `<rect x="${x}" y="${y}" width="${w}" height="4" rx="1.2"/>`).join("")}</g>`;
+  // x is the middle of the tower, y the top of its wall
+  const tower = (x, y, w, h, roof) => { const l = x - w / 2, e = w / 2 + 7;
+    return `<path d="M${l} ${y}h${w}v${h}h${-w}z" fill="#426f98"/><path d="M${l} ${y}h${w * .3}v${h}h${-w * .3}z" fill="#2c557c"/><path d="M${l + w * .72} ${y}h${w * .28}v${h}h${-w * .28}z" fill="#6795be"/>
+      <path d="M${x - e + 3} ${y}h${2 * e - 6}l-4 11h${-(2 * e - 14)}z" fill="#234b70"/><path d="M${x - e + 1} ${y - 12}h${2 * e - 2}v13h${-(2 * e - 2)}z" fill="#4d7ca6"/><path d="M${x + e * .4} ${y - 12}h${e * .6 - 1}v13h${-(e * .6 - 1)}z" fill="#76a3cb"/>
+      ${roof ? `<path d="M${x - e - 4} ${y - 11}Q${x - e * .42} ${y - 11 - roof * .38} ${x} ${y - 11 - roof}Q${x + e * .42} ${y - 11 - roof * .38} ${x + e + 4} ${y - 11}q${-e - 4} 7 ${-2 * e - 8} 0z" fill="#a5441a"/><path d="M${x} ${y - 11 - roof}Q${x + e * .42} ${y - 11 - roof * .38} ${x + e + 4} ${y - 11}q${-e * .5} 4 ${-e - 1} 3.600z" fill="#e06d32"/>
+        <path d="M${x} ${y - 13 - roof}Q${x + e * .28} ${y - 11 - roof * .55} ${x + e * .46} ${y - 11 - roof * .36}l${-e * .2} -5 ${-e * .2} 9 ${-e * .24} -7 ${-e * .2} 6Q${x - e * .26} ${y - 11 - roof * .55} ${x} ${y - 13 - roof}z" fill="#f4faff"/>` : teeth(x - e + 1, y - 11, 2 * e - 2, 4, "#5d8cb6")}`; };
+  const pole = (x, y, tall = 20) => `<path d="M${x} ${y}v${-tall}" stroke="#d3e4f4" stroke-width="2.5" stroke-linecap="round"/><path class="cloth" d="M${x + 1} ${y - tall}q9-4 16 0t14 0l-6 7 6 7q-7 3-14 0t-16 0z" fill="#f79a34"/>`;
+  const banner = (x, y, h) => `<path d="M${x - 7} ${y}h14v${h}l-7-7-7 7z" fill="#e2571f"/><path d="M${x} ${y}h7v${h}l-7-7z" fill="#f2803f"/><path d="M${x} ${y + 6}l2 4 4.5 .5-3.3 3 1 4.3-4.2-2.3-4.2 2.3 1-4.3-3.3-3 4.5-.5z" fill="#ffe3b0"/>`;
+  const torch = (x, y) => `<circle class="camp-spot" cx="${x}" cy="${y - 7}" r="17" fill="#ffb14e" opacity=".32"/><path d="M${x - 2} ${y}h4l-1 13h-2z" fill="#6b4527"/><g class="flame"><path d="M${x} ${y - 15}q7 8 4 13-4 4-8 0-3-5 4-13z" fill="#f2661f"/><path d="M${x} ${y - 8}q3 4 2 7-2 2-4 0-1-3 2-7z" fill="#ffd36b"/></g>`;
+  const fir = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3-2h6v10h-6z" fill="#3b2a1c"/><path d="M0-62 13-38H7L19-18H10L24 0H-24L-10-18H-19L-7-38H-13Z" fill="#17395a"/><path d="M0-62 13-38H7L19-18H10L24 0H0Z" fill="#24507a"/><path d="M0-62 13-38 6-41 0-36-6-42-13-38Z" fill="#eef6fd"/><path d="M7-38 19-18 9-23 3-19 1-28Z" fill="#cfe3f5"/></g>`;
+  return `<svg viewBox="0 0 640 380" aria-hidden="true">
+  <defs><radialGradient id="moonglow"><stop offset=".25" stop-color="#cfe4fb" stop-opacity=".5"/><stop offset="1" stop-color="#cfe4fb" stop-opacity="0"/></radialGradient>
+  <linearGradient id="moonface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9d9b8"/></linearGradient>
+  <linearGradient id="lampglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset="1" stop-color="#ff9f3d"/></linearGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebf9"/><stop offset="1" stop-color="#7fa9cf"/></linearGradient></defs>
+  <circle cx="540" cy="82" r="120" fill="url(#moonglow)"/><circle cx="540" cy="82" r="40" fill="url(#moonface)"/><g fill="#d9c8a3"><circle cx="526" cy="72" r="7"/><circle cx="551" cy="95" r="9"/><circle cx="555" cy="66" r="4"/><circle cx="530" cy="100" r="3.5"/></g>
+  <g class="twinkle" fill="#fff"><circle cx="40" cy="70" r="2"/><circle cx="104" cy="30" r="1.6"/><circle cx="176" cy="62" r="1.8"/><circle cx="246" cy="24" r="1.6"/><circle cx="430" cy="36" r="2"/><circle cx="616" cy="170" r="1.8"/><circle cx="78" cy="138" r="1.6"/><circle cx="452" cy="104" r="1.5"/><circle cx="600" cy="26" r="1.6"/><circle cx="16" cy="180" r="1.6"/></g>
+  <path d="M-70 380 0 292 70 226 120 258 196 176 270 250 340 204 430 268 520 186 590 246 660 206 740 270 830 222 960 300 1100 240 1500 380Z" fill="#1b4468"/><path d="M196 176 270 250 232 262 214 222ZM520 186 590 246 550 258 536 216ZM70 226 120 258 96 268Z" fill="#285a86"/><path d="M196 176 216 196 206 202 196 194 184 204 177 197ZM520 186 541 204 530 210 520 202 508 211 500 206Z" fill="#cfe3f5"/>
+  ${tower(262, 150, 38, 150, 52)}${tower(384, 138, 38, 160, 56)}${win(262, 176, 5)}${win(384, 166, 5)}
+  <path d="M276 176h94v140h-94z" fill="#3a668f"/>${teeth(276, 177, 94, 6, "#5583ad")}
+  ${tower(322, 112, 54, 200, 72)}${pole(322, 30, 20)}${win(322, 138, 8)}${banner(322, 176, 46)}
+  <path d="M170 236h304v96H170z" fill="#38648d"/><path d="M170 236h304v7H170z" fill="#234b70"/>${teeth(170, 237, 304, 15, "#5583ad")}
+  ${stones([[212, 262], [232, 274, 12], [218, 292], [246, 258], [386, 260, 12], [404, 276], [392, 296], [418, 256], [434, 288, 12]])}
+  ${tower(172, 206, 52, 130, 62)}${tower(470, 196, 52, 140, 66)}${pole(172, 135, 15)}${pole(470, 121, 15)}${win(172, 232, 6)}${win(470, 224, 6)}${win(172, 272, 5)}${win(470, 266, 5)}
+  ${stones([[152, 252], [180, 258, 8], [156, 290, 10], [452, 248], [476, 252, 8], [454, 288, 10]])}
+  <path d="M280 220h84v120h-84z" fill="#4a7aa4"/><path d="M280 220h20v120h-20z" fill="#31608a"/><path d="M348 220h16v120h-16z" fill="#6d9bc4"/><path d="M274 212h96v12h-96z" fill="#5583ad"/>${teeth(274, 213, 96, 6, "#6795be")}
+  <path d="M292 340V280a30 30 0 0 1 60 0v60Z" fill="#1c3f61"/><path d="M297 340V281a25 25 0 0 1 50 0v59Z" fill="#081a2c"/><path d="M297 340V300a25 34 0 0 1 50 0v40Z" fill="#f79a34" opacity=".2"/>
+  <path d="M306 262v50M317 256v60M328 256v60M339 262v50M298 276h48M297 292h50M300 306h44" stroke="#6f93b5" stroke-width="2.8"/><path d="M303 312h6l-3 7zM314 316h6l-3 7zM325 316h6l-3 7zM336 312h6l-3 7z" fill="#6f93b5"/>
+  ${win(306, 236, 4)}${win(338, 236, 4)}${torch(285, 288)}${torch(359, 288)}
+  <path d="M-150 381C-70 350-30 330 40 326S130 322 190 326 260 338 322 338 420 322 480 322 580 318 640 334 900 320 1500 344V381Z" fill="url(#hill)"/>
+  <path d="M297 337h50C350 350 380 356 372 380H258C262 356 294 350 297 337Z" fill="#5a86ad"/><path d="M300 344h46M290 354h62M276 366h92" stroke="#8fb5d8" stroke-width="2"/>
+  ${fir(58, 342, .95)}${fir(100, 350, .7)}${fir(20, 352, .65)}${fir(560, 344, 1)}${fir(604, 352, .74)}${fir(522, 350, .6)}</svg>`;
+})();
+const WIN = `<svg viewBox="0 0 80 72" aria-hidden="true"><path d="M2 68 30 30 40 40 52 26 78 68Z" fill="#fff"/><path d="M30 30 40 40 36 68H44L52 26 78 68H28L34 48Z" fill="#a9d8c2"/>${flagAt(52, 28, .58)}</svg>`;
+
+function drawHome() {
+  const n = CORE.filter((l) => P.done[l.id]).length, last = next(), here = last && CORE.includes(last) ? last : CORE.find((l) => !P.done[l.id]), go = here, due = dueReviews().length, s = streak();
+  const practiced = Array.from({ length: 14 }, (_, i) => day(-i)).filter((d) => P.days.includes(d)).length;
+  $("#main").innerHTML = `
+  <section class="hero">
+    <header class="head"><span class="brand">Learn Java</span>
+      <dl class="stats"><div><dt>day streak</dt><dd>${s}</dd></div><div><dt>XP</dt><dd>${xp()}</dd></div><div><dt>of ${CORE.filter((l) => l.project).length} projects</dt><dd>${CORE.filter((l) => l.project && P.done[l.id]).length}</dd></div></dl></header>
+    <div class="pitch"><h1>${n === 0 ? "Climb from zero to real Java" : n === CORE.length ? "You reached the top" : "Your climb continues"}</h1>
+      <p>${n === 0 ? `${CORE.length} short lessons to the top. Every one ends with code you write and run yourself.` : `${n} of ${CORE.length} lessons done. That is ${Math.round(n / CORE.length * 100)}% of the way up.`}</p>
+      <div class="row">${go ? `<button class="btn main big" data-go="${go.id}">${n || P.last ? "Continue" : "Start"}: ${go.title}</button>` : ""}
+      ${due ? `<button class="btn big" data-go="review">Review ${due} question${due > 1 ? "s" : ""}</button>` : ""}</div></div>
+    ${mountain()}<canvas id="snow" aria-hidden="true"></canvas>
+  </section>
+  ${SIDE.filter((u) => u.castle).map((u) => {
+    const d = doneIn(u), g = u.lessons.find((l) => !P.done[l.id]) || u.lessons[0], all = d === u.lessons.length;
+    return `<section class="band castle"><div class="wrap"><div class="say"><h2>${u.name}</h2><p>${all ? "The castle is free. Every class passed its checks." : u.about + " Heroes, goblins and a boss fight, built with your own classes."}</p>
+      <div class="steps" role="img" aria-label="${d} of ${u.lessons.length} steps done">${u.lessons.map((l) => `<i class="${P.done[l.id] ? "on" : ""}"></i>`).join("")}</div>
+      <button class="btn main big" data-go="${g.id}">${all ? "Open it again" : (d ? "Continue: " : "Start: ") + g.title}</button></div>${castle}</div></section>`;
+  }).join("")}
+  ${SIDE.filter((u) => !u.castle).map((u) => {
+    const g = u.lessons.find((l) => !P.done[l.id]);
+    return `<section class="band ice"><div class="wrap"><h2>${u.name}</h2><div class="leg"><div><p>${u.about}</p><p class="count">${doneIn(u)} of ${u.lessons.length} done</p></div>
+    <div class="stops">${u.lessons.map((l) => `<button class="stop ${P.done[l.id] ? "done" : ""} ${l === g ? "now" : ""}" data-go="${l.id}"><span class="dot">${CHECK}</span>${l.title}</button>`).join("")}</div></div></div></section>`;
+  }).join("")}
+  <section class="band"><div class="wrap"><h2>The route</h2>${COURSE.filter((u) => !u.side).map((u) => `
+    <div class="leg"><div><h3>${u.name}</h3><p class="muted">${u.about}</p><p class="count">${doneIn(u)} of ${u.lessons.length} done</p></div>
+    <div class="stops">${u.lessons.map((l) => `<button class="stop ${P.done[l.id] ? "done" : ""} ${l === here ? "now" : ""}" data-go="${l.id}"><span class="dot">${CHECK}</span>${l.title}</button>`).join("")}</div></div>`).join("")}</div></section>
+  <section class="band ice"><div class="wrap pair">
+    <div><h2>Last 14 days</h2><div class="days" role="img" aria-label="You practiced on ${practiced} of the last 14 days">${Array.from({ length: 14 }, (_, i) => `<i class="${P.days.includes(day(i - 13)) ? "on" : ""}" title="${day(i - 13)}"></i>`).join("")}</div><p style="margin-top:14px">${practiced ? `You practiced on ${practiced} of them.` : "Your first day will light up here."}</p></div>
+    <div><h2>How it works</h2><p style="margin-top:16px">A lesson is done when your code passes its challenge. Quiz questions come back after a few days so they stick. Every lesson is open, so skip what you already know.</p></div>
+  </div></section>`;
+  drawTrail(here); snow($("#snow")); document.querySelectorAll(".stats dd").forEach(countUp);
+}
+const size = () => innerWidth >= 1360 ? 2 : innerWidth >= 800 ? 1 : 0;
+let wide = size();
+addEventListener("resize", () => { if (wide !== size()) { wide = size(); if ($("#map")) drawHome(); } });
+
+function drawQuiz(host, key, review, after) {
+  const [id, n] = key.split(":"), [q, right, wrong, why] = byId[id].q[n], old = P.quiz[key];
+  const opts = [right, ...wrong].map((o) => [Math.random(), o]).sort((a, b) => a[0] - b[0]).map((o) => o[1]);
+  host.className = "quiz";
+  host.innerHTML = `<p>${inline(q)}</p>` + opts.map((o) => `<button class="opt">${esc(o)}</button>`).join("") + `<div aria-live="polite"></div>`;
+  const buttons = [...host.querySelectorAll(".opt")];
+  buttons.forEach((b) => b.onclick = () => {
+    const ok = b.textContent === right;
+    buttons.forEach((x) => { x.disabled = true; if (x.textContent === right) x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    host.lastElementChild.innerHTML = `<div class="note ${ok ? "good" : "bad"}"><b>${ok ? "Correct." : "Not quite."}</b> ${esc(why)}</div>`;
+    row = ok ? row + 1 : 0;
+    ok ? react("yes", b, pick(["Correct!", "Yes!", "Nailed it!"]), row > 1 ? `${row} in a row` : "") : react("no", b, pick(["Not quite", "So close", "Nope"]));
+    answerQuiz(key, ok, review);
+    after?.();
+  });
+  if (old && !review) host.lastElementChild.innerHTML = `<div class="muted" style="margin-top:8px;font-size:14px">Answered before. You can try again for practice.</div>`;
+}
+
+function drawReview() {
+  const keys = dueReviews();
+  $("#main").innerHTML = `<header class="lead"><h1>Review</h1></header><div id="r"></div>`;
+  let i = 0;
+  const step = () => {
+    if (i >= keys.length) {
+      $("#r").innerHTML = `<div class="card"><h2>${keys.length ? "Review finished" : "Nothing to review today"}</h2><p>${keys.length ? "Questions you missed come back tomorrow. The others come back later." : "Questions return a few days after you answer them in a lesson."}</p><button class="btn main" data-go="">Back to progress</button></div>`;
+      return;
+    }
+    const key = keys[i++], l = byId[key.split(":")[0]];
+    $("#r").innerHTML = `<p class="muted" style="margin-top:8px">Question ${i} of ${keys.length}, from <b>${l.title}</b></p><div class="card"><div id="q"></div><div class="row" style="margin-top:16px"><button class="btn main" id="nx" hidden>Next</button></div></div>`;
+    drawQuiz($("#q"), key, true, () => { $("#nx").hidden = false; $("#nx").focus(); });
+    $("#nx").onclick = step;
+  };
+  step();
+}
+
+function drawLesson(l) {
+  const track = COURSE[l.unit].side ? COURSE[l.unit].lessons : CORE;
+  const at = track.indexOf(l), prev = track[at - 1], nxt = track[at + 1], k = l.k, codeKey = k.shared || l.id, usesIn = /System\.in/.test(l.e), taskIn = k.t.length > 0 && /System\.in/.test(k.a);
+  P.last = l.id; save();
+  $("#main").innerHTML = `
+  <header class="lead"><div class="where"><span>${COURSE[l.unit].name}</span><span class="pips" role="img" aria-label="Lesson ${COURSE[l.unit].lessons.indexOf(l) + 1} of ${COURSE[l.unit].lessons.length}">${COURSE[l.unit].lessons.map((o) => `<i class="${o === l ? "at" : P.done[o.id] ? "on" : ""}"></i>`).join("")}</span></div>
+  <h1>${l.title}</h1></header>
+  <div class="text">${prose(l.x)}</div>
+  ${twin(l.id)}
+  ${l.read ? `<div class="row"><span class="muted">Need the basics first?</span>${l.read.map((id) => `<button class="btn" data-go="${id}">${byId[id].title}</button>`).join("")}</div>` : ""}
+  <section class="card"><h2>Try it</h2><div id="ex"></div>
+    <div id="exout" aria-live="polite"></div></section>
+  <section class="card"><h2>Quick check</h2>${l.q.map(() => `<div class="quiz"></div>`).join("")}</section>
+  <section class="card"><h2>${l.project ? "Build it" : "Challenge"}</h2><div class="text" style="margin:0 0 6px"><p>${inline(k.d)}</p>
+    ${taskIn ? `<p>Example: for the input <code>${esc(k.t[0][0]).replace(/\n/g, "</code> then <code>")}</code>, print:</p><div class="out" style="margin:0 0 14px">${esc(k.t[0][1])}</div>` : ""}</div>
+    <div id="frame" class="note" style="margin:0 0 12px" hidden></div><div id="ed"></div>
+    <div class="row tools"><button class="btn main" id="check">Check my answer</button><button class="btn" id="hint">Hint</button><button class="btn" id="sol">Show solution</button><button class="btn" id="reset" ${k.shared ? "hidden" : ""}>Start over</button></div>
+    <div id="help"></div><div id="out" aria-live="polite"></div></section>
+  <div class="ends">${prev ? `<button class="btn" data-go="${prev.id}">Back: ${prev.title}</button>` : "<span></span>"}${nxt ? `<button class="btn" data-go="${nxt.id}">Next: ${nxt.title}</button>` : `<button class="btn" data-go="">See my progress</button>`}</div>`;
+
+  const tool = (id, text, go) => `<button class="tool ${go ? "go" : ""}" id="${id}">${go ? PLAY : ""}<span>${text}</span></button>`;
+  const ex = ide($("#ex"), { files: [["Main", l.e]], label: "Example code", title: "Example", tools: tool("exreset", "Reset") + tool("exrun", "Run", true),
+    input: usesIn && { id: "exin", rows: 2, value: l.in || "", label: "Program input" }, run: () => $("#exrun").click() });
+  $("#exrun").onclick = () => busy($("#exrun"), async () => show($("#exout"), await run(ex.get(), $("#exin")?.value), ex), ex);
+  $("#exreset").onclick = () => { ex.set(l.e); ex.clear(); $("#exout").innerHTML = ""; };
+  document.querySelectorAll("#main .quiz").forEach((el, i) => drawQuiz(el, `${l.id}:${i}`, false));
+
+  const many = !!k.shared, saved = P.code[codeKey] ?? k.s ?? byId["rpg-1"].k.s;
+  const ed = ide($("#ed"), { files: !many ? [["Main", saved]] : Array.isArray(saved) ? saved : splitClasses(saved), many, start: k.stub?.cls, label: "Your code", title: many ? "School RPG" : l.title,
+    tools: tool("run", "Run", true), run: () => $("#run").click(),
+    input: k.playIn ? { id: "in", rows: 5, value: k.playIn, label: "Program input (one answer per line)" } : taskIn && { id: "in", rows: 2, value: k.t[0][0], label: "Program input" },
+    change: (files) => { P.code[codeKey] = many ? files : files[0][1]; save(); } });
+  bench = { id: l.id, ed, ex };
+  if (k.stub && !ed.has(k.stub.cls)) {
+    const parts = splitClasses(k.stub.code), names = parts.map((f) => f[0] + ".java").join(" and ");
+    $("#frame").hidden = false;
+    $("#frame").innerHTML = `<p>This step needs <b>${names}</b>. Create ${parts.length > 1 ? "them" : "it"} with an empty frame, then fill it in.</p><button class="btn main">Create ${names}</button>`;
+    $("#frame button").onclick = () => { ed.add(parts); $("#frame").hidden = true; };
+  }
+  $("#run").onclick = () => busy($("#run"), async () => show($("#out"), await run(ed.get(), $("#in")?.value), ed), ed);
+  $("#hint").onclick = () => $("#help").innerHTML = `<div class="note"><b>Hint:</b> ${inline(k.h)}</div>`;
+  let peeked = false;
+  $("#sol").onclick = () => {
+    const box = $("#help");
+    if (!peeked && !P.done[l.id]) {
+      box.innerHTML = `<div class="note"><p>Try the hint first if you have not. After you see the solution, this challenge gives 10 XP instead of 20.</p><button class="btn" id="yes">Show it</button></div>`;
+      $("#yes").onclick = () => { peeked = true; reveal(); };
+    } else reveal();
+    function reveal() { box.innerHTML = `<div class="note"><p><b>One good solution.</b> Read it, then write it yourself without looking.</p><pre class="out" style="margin:0">${esc(k.show || k.a)}</pre></div>`; }
+  };
+  $("#reset").onclick = () => {
+    if (ed.get() === k.s || confirm("Delete your code for this challenge and start over?")) { ed.set(k.s); ed.clear(); $("#out").innerHTML = ""; }
+  };
+  $("#check").onclick = () => busy($("#check"), async () => {
+    const out = $("#out"), code = ed.get(); ed.clear();
+    for (const [i, [input, want]] of k.t.entries()) {
+      const r = await run(code, input);
+      if (!out.isConnected) return;
+      if (r.status !== "ok") {
+        show(out, r, ed);
+        if (input && r.status !== "compile") out.insertAdjacentHTML("afterbegin", `<div class="note">This happened with the input <code>${esc(input).replace(/\n/g, "</code> then <code>")}</code></div>`);
+        return;
+      }
+      if (tidy(r.out) !== tidy(want)) {
+        out.innerHTML = `<div class="note bad"><b>${i ? `Passed ${i} of ${k.t.length} tests. This one is different:` : "Not the expected output yet."}</b>
+          ${input ? `<div class="cmp" style="grid-template-columns:1fr"><div>Input<pre>${esc(input)}</pre></div></div>` : ""}
+          <div class="cmp"><div>Expected<pre>${esc(tidy(want))}</pre></div><div>Your output<pre>${esc(tidy(r.out)) || "(nothing)"}</pre></div></div></div>`;
+        return;
+      }
+    }
+    if (k.probe || k.play) {
+      const c = k.probe ? await probe(code, k.probe) : await playGame(code, k.play);
+      if (!out.isConnected) return;
+      if (c.missing) { out.innerHTML = `<div class="note bad"><b>Something from the instructions is missing or has a different name:</b> ${c.missing.map((m) => `<code>${esc(m)}</code>`).join(", ")}. Check the spelling, the parameters and the return type.</div>`; return; }
+      if (c.r.status !== "ok") {
+        c.r.out = c.r.out.replace(/^@@.*\n?/gm, "").slice(-3000);
+        show(out, c.r, ed);
+        out.insertAdjacentHTML("beforeend", checklist(c.list)); return;
+      }
+      if (c.list.some((x) => !x[1])) { out.innerHTML = `<div class="note bad"><b>${c.list.filter((x) => x[1]).length} of ${c.list.length} checks work.</b> Fix the first one marked "Not yet".</div>` + checklist(c.list); return; }
+    }
+    const clean = code.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
+    if (k.need && !new RegExp(k.need[0]).test(clean)) { out.innerHTML = `<div class="note bad"><b>The output is right, but one thing is missing.</b> ${esc(k.need[1])}</div>`; return; }
+    const first = !P.done[l.id], gain = (l.project ? 50 : 20) / (peeked ? 2 : 1);
+    if (first) P.done[l.id] = { xp: gain, day: day() };
+    active(); save(true); drawNav(l.id);
+    out.innerHTML = `<div class="note good win">${WIN}<div><h3>${first ? "Lesson done" : "Still correct"}</h3><p>All ${k.t.length < 2 ? "checks" : k.t.length + " tests"} passed.${first ? ` You earned ${gain} XP.` : ""}</p>${nxt ? `<button class="btn main" data-go="${nxt.id}">Next: ${nxt.title}</button>` : `<button class="btn main" data-go="">See my progress</button>`}</div>${first ? `<span class="plus">+${gain} XP</span>` : ""}</div>`;
+    mood("happy", 2600);
+    react(first ? "big" : "yes", $(".win", out), first ? "Lesson done!" : "Still correct!", first ? `+${gain} XP` : "");
+  }, ed);
+}
+
+/* ---------- tutor: questions go to Claude through the learner's own Claude Code ---------- */
+/* Mochi, the white kitten (picture supplied by the learner). Moods are classes: think, happy, worry. */
+const MOCHI_HEAD = "data:image/webp;base64,UklGRsBbAABXRUJQVlA4WAoAAAAQAAAAgQEA1QEAQUxQSMwcAAAB/yckSPD/eGtEpO4jjhtJUqSs6t7DHv8NxuP7RvR/AgjlfkhgPyBCcidtxJIyQacu+hUptW7TJrvm01wf1vwIA414RHb1EBma/VoFLR9S7jIeROmBJUFA3XcsMY0NsVh9k1Q9uzXkD6UobtvGkfYfO+X6vSNiAljq1IQBWqAggDiADApmLzY45fXGGXJNW0bAtAXYRVv/r43/b9VyIu231j5VEEIg7gnuDgnBCQwOwd0eYLD2xt213d2Yxh2CJI1DMt1IgkcqQBQnLpWSu9d6UUVy7znnTu1XDxExAZ60bXvbSrat5/1AA4oMI4W3bcggld6PUcpamFKWXT27kA3IZvjMfmRDvHcSQIA/vrdAKg0FgVnLiJgAqh7c+HoVcxKtiOAmrmpGzsUM2fag/Q/YP3z6LoBiCUbUjVUUsVyps/ff//TkM/96ZhzxtRWfPzRxISKWWFQiyHYD1zpiSEvjZ082vYuI5cfpe9YZuwQccAGY9/wdL0MwTyfBHPY+Y7ORGZ1Xnv75y6jlRdlxNF4xAMHdPQiM/cVLEGIiUXe2PfjgvQE8CngQGHvbqyHmwwl9sUylw9d6zODlJ38RVVOIujP6gkMyqKgInbupLD9+XJYLBxCqGAM8f/NL5po61J3RFxwOkcBqVrLmY8eFHIh85VTbPDB2NC6SMkQjoy8cA1GF1TdtPgrNwaSXsWpBDBx+4a5ETRaikV2vGAMxUN0YPuupWqvAzabUMjr77tMHk0QR6XPeld3dAlWvZFcQaiT69gS1mhCM7ufugWuCkEB29nnDiYEaui/dRUJtAk/h1Foj6x3bH5PUoBV6jxpOVKGmFb8TrYnQ91O1miHi7LUbromB7MwRVFSosdvcnmgtAqNFyaMaw4/tj0k6EGfkgcNQofYVv0JCbS71mAtQZ6/dQFKBGoN3piLksWJPUVuZEPKCGMOOWcMlCYjQ/6juiJDL6HP6ItULbLkLmheIZPMSqf8BDOy+goMzVYZvhVYPjsyi5AeZ3RdBl154vn2VFGcbfTdqGNmNnIv3PllaFx7XtyvEOcsexKoJsi6SL5RsXuKSl9ndUsQ5C+sKUi1l21G5Q2a3w7rUZNavIHFmo7ZFqwWDs/wdv7LBcZnJ9YcrxJkL2WBq2EohxerDpS8zXnqBFI+wtRY7E4uAkndv0cUls9thcf6RnasXGU1BZW5vSF1WStY3PNbRxGoVXDWpS0rUH67QYynpYPVRjS4oXn6BFBMz2bzMpSyz22IxxlIomd2O0EWUrF9hrGOhjm8qygUUrD6s0SgJsi5SLMGnFo6LB69JMcrKdjsXDVHvggtXfPqaFGM9MCscHrj59EWj5PoWMd6RMhS7a0KXipKVGHUpBUCiXChi9WFNjFpZCj61sC4SXt4wMIlFvavQxSGz24GmERyIl7k0lWyumdAKtrdYl4RYfVijCXV8syEvB8H1hkFMa7H8cEV1KSS3WxBTWwNr8EVQebm7YZLLXH8GafqZ2C6tSQZie8Mw9SQ+c8Mgprs+WLqadDpws0XiqdQSCi+3gSdcYPmBeDqdea142cDA9WexJpoEBu6WjqfDmPIaVj4S27fJmGSKH/Y5AyNsSJWAFZR0/eEV0vQKlrfXSGP0HFo9LalI3v0sRRNLA69uFw5GOPA29Vdm+6xGkyrMl3cMjHRDHTpe7l4FTSaJq0/eIDRWXp+isL1liImkwmffJcWFKXF9WyNNIAX18w+wGG+thZcZBItnX6DE5ImBV7dLRtxpnYdXL5QbKmyf1UgTx3xlS4kRM16bglVLmYuXGojl8y9QYsKo8+xbbxBi1FdQfWUsoeSIwvZ5jTRRRIx3vkiKkQ81cJqRskNi8eyLlABVoYkhxrCjlliMfQWpGij1MArbZytU4SE1JUSdPXcng/F/jlDnkFg8/wLlzY+/DCHlJDmTDlph+LH9cTH6gbfxqjlzW/E6AFHYfuGbv//VL773PoQSCoJKjlSRIEK3c/bAlCdxTapvTH0VqwtIzL//w1fNl77bDQk5CYH9kEgNhAhR8yKJEL3Cbvv3w4U66LTOwasGNFM3Y7CJ5LVXxwCSh0hOBhUI4qiiHVdP2PfxCTd1A5DaqYIhN094fJ8BB+xIRamLxqtTsVpo/XjQyagLxoBKdVRwA0TEbeiINVonf+IOhEgg0rmqOQ7inQTf85lGeP3K5xuiqcTahMiQb5/TD1qX9iMG6mUzta0/IM4+Zw0nqnaiAu7eiRqgEsWBI/7SD+Y3+cRX35rLft/rz5d/eWn7Id4+eS5AwFzVHA/x3hNbGyxrO/VBsgpqqyEi7t6JoJFTf9afKB6IKtTNhpooc/C6g5qx+16NRBFQOhV1gTh0Z96Yhzh795r5zICoCMCC9947owfARxsBC18eN3VyC5BVABraj/hrbxFiaL95m/U//c1zIa6CChFAHEQj7H/laKIKOELddGajNRlLqD8QnH4XXDeUqMKQEY1tkz6NdDzyz/1Y+Mo/xjbefyRLu6uAu6MCRMFVMEGA9xZNmH7c4E+emjq5zXrM6mMKuAC0nfpgiCLSSYTGUcPmTUA8ROh9yUUNJkK9DYytibMSqUegxo7n7APxiC/7wfwPv7pv3lBbcNeAqAJPLT7FRFhFN1QATAE3Ub7+vcUvNP/IhY5uiIXKiY80ttH58B1GHbQDPHb6SrNu1+4ydGNioP6Kt+I1gAbqtRDp99/79ljwaFSEr3XBTQVTXFahmuaIi4sCuLCqpgs2n7/GqMFtDcSdzu4LmIfrbtTDrtoZogr1WNqppTOnBa9PoGrsetPiXgjuLmoIQscoSm7NUWHVY3jsraO2p3M3UaKM//0lexMRpR4nH03GamBMfQ2rVyBO425K6bqAuzhiKnS6sDfuSp0205fiNQCaqesaKWM3UVY7Bur4GkKNG+obEsqomi7UcTPLtSbKLLyudYUrxlKrsYTEJdrxmjjtSNoyLfNqNq8FT1rJa1OxmhhTX8WSFixDqHUbqfs5Qo3Cc/CkFdivZlWOJaQsp2VLtEbQjqQs41VqLua24AkL2mpnpr2KJSxnNloroI2UHXiKrGbBbDxdubTMQGtW8aSHdGW8Op08LhVJV9BGLt/6AEtWzmw0D0s/wpNV4CmyHKjMTVcuK5vQPPhThFRlvNZEHo2mleKJCpYjOXkVS1X+HCEPQDuJ2oNMwnOhzEpWfPAelpOn0VQ1dal4LoymZvEkhb8ogbxMwpJUkEnu+UCZgqcoY8Z7WG7GE1KUM3MpnhOjqVk8QcEcUfIzCUtQylOeG5QpeHpyaZ6B5Wg8IT0ZrzflyGhqFk9OsAwhT5Ow5CQ8Q8gPyhQ8OSnT8VyNI6Qmp/njXBlNzeKJyZg0HcvVjElYYnKmoORZeR9PTMGfzt14QlpykaV4roymZvG0xIy3sJzNeANLTNOWiecKZZp7UhJ/XgL5Fh6W4AnJVd50z5nxnxmSlJjxLpYzlxVTPS19sAzPGUFeFElIsBAl7+ZPtainI2X/Qaa5k4+ex9KRMHBrJG8o75OUXcm9xkFnoOnIkZX5E7YegKSkpjexvEEgJbtPXy6eN2dmM56ORMYTyLvJjIluycik6Q5i7gg8LJKMXH7aknn+Iv9sUktEFibfJZH8e9byMzwROQvaKKTLYFKxcsAI1yJE3z0ZCfQm+bsXI/ChpyJHVhYDHhL1VDR9MlYE49XpkoxmrsCL4DTPJBFBJhRThHRsXpDgj6ajjGJK7HMsmoqaCIVQv+jAKGlIGY8UIjLCSMMuvhAvhNAiiQgWzytIYLxIGpLY83ykEMa4FepJCGQEsRgyawKWiHAKGhiLJCJvQ4phPNumnoRExhOKIfRUkrDrinFYMaB/hqQg84mzpCDOjOiegkQeJFBM0w9vFUtAJk13EQuChWsfCDEFPd8avCi4XPYpnno8zPuFOIW1MPtytdRj8s6HbsWhkt31gMbE43wigSKbH7lUPOk4i79xCv5Ag5B0s/3mKRoLFe6fISnHtElFKBZG2hUqowjFEh9V3NOOH1I0x4e3i6Uc95Ubo8UCueHdYAnH5O8ohaucWcGTjesnG0jxTN+8XdONyeUEiu96/RS1RBPDvXdnlEL8KYnWdeX1HsqAyF1T1ZKMyX0zAqUoDOyDpBjXxT8WymKLAYlG5k53KweI4ClGbZtj0JKQBRXSrMkpWEn4yVmUJCN0Ey8FtWHnoyTar1zLwHTeXzHSrIf5V4iWgPPbJeqJBuO+T7Liic56S5x0G58mFC7wME66tfBBX5WCKU+ukJSD81uyYon2b1In7cZDCIUK/Bwj7ZpP6y9SIGXoYvXEQ7v/mFCgwEFO8q1UnqXIykbtePLx3xEKhHJFsyUet3c2EC2SKFOxtBP9VDKKHDiK1Bv935lKgVT7T1NLPEQ/kqxAgV+4k3xs2kCVwqgMWGLpx9v9dkJhxM7CSL/Bjh9oUhBt3+gE1wQkvsEPXYshpn/FUhDqx/czLYTaUcQGUrDYBje4FMI524U0HOJ5Y2IoQGg/rN2yRAR6LS6509j/MoxUHGzEDyx/Em8iNiQjxG9d3zRnoe3I/rGRhGRrfRfJmXEGRlK27Yg5g2CApqOo0wk5U7vn1EBKbpz6E/GcRbnn9e+t+cl2jYnIW36291wsZ7j84k72+ylpOMrDF88XJ/ceFrScTgxJSNhsTaWIUXwHErEwYgfTIqgP2RFNRJFjKKSyf2+TNARsSyxClDFuJGOjkO49RNJRBSmAMnwnNCUVUdiyN5KKhPUaXfIHy8DT0fYj0fyZTP5POsJRCujaciuSikzeeF0sf0CbpyIPbWe0ihdihUTzNBSvnKpGAU0mvxFUUpDrd3+WGUV0Wo57cu7SFGQMFaeYLnPG7DSRmH5glMeC4KrzKyThSHHNZM0U5N6KFAbcU1DG3agVJwU7i69B2ymwpB8L//sWRpEr6QcaLFJcYY0hSPpxo8DKjtuloKL39BTkBVsiePoJsUjG5LdS0LuEWByn9dP0E/x5Ch34wEm85tmSYsGDEjztIK82SCySyeSJpJ348Zv3Il4k19YfuyQdO+JTxCj4fDHzhMMBGtootslbrwaVlHNQheK3HP/orCUpxxlBmXf0Ts8Tk42HMXBpXPQkqdY9LBkDPMrmySY2/KdROQJEH2GJxhve+jF4DALvqqcZrpmImDF0+clbmScZeZmGNkbR+HTf97D04oJJZCRdFs8VTzHvtuJlgUsjCda0CbHSEF+eYpTxhFgagbFIcvHA+zil6cx1TS/ytmDlAY1CgvkMvDycaQvx1IJPJ8TyMOa86ZZYPONBSjXIz/ezkFZMXw8Sy0Tj+meiaUX892SVMsH5xbpRUooHpuGUasbxR1SSisnkBonlIlG/T4OkEyPcRlYpF/ABH89BkomGifOlQvl++r35WCKJc19/BPESamSvnUxTiIue1ooYZVwJ15JEnfdXKJFSVrtpm5hCLIwnRMo5xAOvIIF6Q8s/cEpa4/BH3ZKH03olWikrYEw3kqeFP1rWRpk3tERPG864RyNlrvxOYtoY9I1MvNx80EwsaSS3k1VKjca2Q54yTRiWvbdjRbzUxNft9fCOpglD/+cMNcpaOrZf+N3uDb1ImOrvHDsrGLh7eah04kbHE+4jcarpWzvSqQLSwd2LogIOxteu031Yb792l5ghKQNBLpgutnBe6yJWUaWDeY5Ewak4HdfbXGS9Pttt1b1XtwbAlMQppnRsa//MZP7jUyosn/lVO52qgNdOAk40gOHbN/Q7fmjcVIHKF8u+aLf2tg+2O7AiIJoszK1h4gWD+6231sbdG4R1Nl4baFm8dO7kt1o+m7aMjhqyINWSEISOPfbpsdnhWSNfvPvKxx989vnUZS2LF7XQae+nRwG4JAoPoq8d/Smr2LvXOoSR/TcbsmaPjRu+XPDGM/42nWoIqydCx+FHr3nkVp9/MPOts5umzmTVs04q3Y8Y6pVD/8s0SVh44oX5j67IHJAO0VnFAUPW3mzzUbRMm/SXUw9dl+qGjU+87pk7n5955LtLJ9G5KjjgON6JOEDvf29mmh48Nq68ABBnFUWkg+DmdNpt930uemncvY9874CeqyMDN9jv2pv221HoNMPBPRqrLwqh7dCxlqUHCe2X0GDmVFdEAKFCx3V3O+mXPxjTsGr06UmnmYN7OzXOKr/9TnvQtGAy4w+vIW3UXEIIWaDjmmE1QDQEJadKn8d3xSUpIJeCRvIqGoKwuiLkWnztA8881DQhxIbXvsq8nXoqzqAP1kLSgXA7IVJfJWv/7m9Mk0FseO0LqVBnPeqvNznYNBWYHvVYVnfw4I8e6ZIIYnhtN8frDpExJEPjmMdCpA7LknVSgemMLUy8zogKtC/omwqwyjl3BROzOqHqTjTHhx6IpoJK9thRdFQRNy8zCVnQigH9tukWThkEkgqc1mlf3jd/3jt0VBSzEtIsKB3X37rHIduuQ8f2hijgol06N8QDc4cDfLJ87IT2F1sBFPVYIhKCAqx50OG3zxTAJsxePm5qy4G/DnT9hY7fvWdQ1m//TXpstCEsXPr+X/yjqYCIYGWgWQDY4bDvTF7k3vrstBef0SV0+sLE7/dxXdB9yy6cM/93Bw746td303nDprrH4dl+wMx3/mfJSwCaabFCUCCM/vbr7v7+uBu2HgBgqOIOd/4muqxovPh6066acccl2TqLXF0EgQodh/Xcbd/B2/Vgzmd/n/0soCFIMTQEgG1Pv2Oez3nmlq03omOGg1eMjqGyGHTFWjhd9/VPik6IdC4iCBWAvoNGHjx0Fz59+sRtADSTvGkmgBx/04zF7913zHYZHbMsKKseBXAZQRfeeu4v4KymCuIRYPCGxz27wKdceVQ3QIPkR4MAmx/314kfvXDS5nTMQlChig6oLcG7bKZvXhYi1VVBzIC19/n9i0s/G3/quoAGyYMEAbY/4+bnX7lwywBIFoJQS+HvT6hL1yw2TPrpfLxKnapIBtDn8HGzPpt49mBAg9RIAbb71i/+8rMtegBkQYVaR33yO78jhq5YJUw67Ctxai0hywBG3PDS++PPGg6o1kCAzc/69R/O2wBAggr5DJy/0ivRO+1CGfrGmC+UfGrIADY8ZuyTT5wyEFCpFmHbEy79702BEFTIsbL9BP/aLhTcccn8EHMCiIYMWPvQv/zz5/sK1Zb1Ro8cDBCEvAe6nfOOW9fKpt16D2rkW0MGNB5420Uj+qpUp28GGpQiKvzYK10p00dPag3m5F80A3qNGN2zOoAIxZTGsEmrW1fKZdkOc6W9CIBooPpCMSUocEw070oB+z0PKlYEQFSqVUgJCvQ98omF7pUYo3WJTMF01tS/TZgPGrQIZRoUCAc8+JX7irHeaZcIc9HPBsEXU/75L0CD1CsNAmsd9qdZ7l/eO2YYJ/y7qen9RXjXxz8eBq/8vzWOHXnQGnz1xNHrAUHrkAQF9v7LLPcFd+zfFwjQs8f2i6TL43bOE3sNn/N0KzB81DFHu8+/78BG0CD1RQIw9PL33eN9R/UBsqAEYH+nq2uJI98CUNQjrH/ks+7+0XUjgSB1Q4JC40F3triPO3t9IAtCRwkydBkV69oAh45riJgDKlKBLQ+5v+L+3JgMNNQFCcCQH852n3jJRkAWhFVUzmhXurapKzb/WI2v1yDAemf8y/2T7w8CCVJ2EiA76P6VvvD32wAalNUUtj3nsuauigW49dw71Vhl0ZABm98+xVse+S8gSJlpgO4/mOn+v9/pD5IpVQx//fF1y5rbYpcEypDZ/tLlTWqr1FGDQnbEM+5Tzu8DQctKFYZe/qW3/XVbIFOhqqrNc9+e9ObUOV8ua4tdiuGwb+/v20zrPemcivjqAJoBW/19pS+5fhColpEqjPpJq7951TCQIFRZ5Bu/+cFN2Eizul6tllU1/bLs26bthwShn9/+60MRqiohwOAz/+MtN24PGspGAuxwl/v4vQUyFaotbPWXn7xkg8F2aFbXq9WyqqZaDl3btPshHQgBnHryCadtrVIVQDNg/+fcH9gZgpaJBBj2uNsdWwOZUsts41+uDUiywNgOzep6VddVNa1cDm3T7stgScKybMNmm2y0/sY9qL4GgW3udn9sVwhSGgEG31pp+eMw0CDUVsBDMpSSYUkWGNsRVV2v6rqqJlE5tG277zMlJDDYuJqHJAJIDUCCwkZ/dv/zhhDKIUCfa1orv+oPmZJHg911bbMvJcMSCIztiKpeXtV1VU2Yoezb+32f6UDCwjaOeXDOmsHQW5v9xn4QiheUcOlyu6k/ZEqeZWfXtc2+FMsSCIONoqqXV3U91+TIsm+b/X5IQiDLGKNZxUnhswHNoO/NrSsuzAhaLAlwWNOSX28CmZJvA8jOrmubfSmWFUYYbKTZ1eZqNddkGErT3LfDAIHAyDaqZuKkDOa8NYO+v/SZh0CQAgUY+dyy3/SCTCmkAWRn17XNvhTLCiMMJNV8tVnX86dvODT3TTskgSzL2Hg2FydlwDxGyWDrJ/2x7SEURQJr/8ofHgyZUmQDyM6ua5t9KZYVYMAmlqvNejl/ukrf3Df7ISUhAzbELDgpA+YRSwZbv+C/6o5qESSDoz5+5zDIhBI0gOzsurbZl5KSZGHSEcvVZrOYPTkuXXPf7jMlCSAxMQtOCoP5z6vmAzTAEdM+PwGyAsCAe+YdD6qUpwFkZ9e1bdsXEQJsI9XrzdWyejJc2ua+7TMVCLCNFzNOCoP5r0tOQANc/tn4zQmaLwndhp857R890UDpGkD2sG/umi6RBJadUS3Xm6tFNXpZ2uauLWkJAbZhXnFSBvPfV3baCs0LBGHdvy+/DrJcZez34TObQqCsDYgs+/u75jBIAmTbMVuuN1eLGK2hNPdNWxIJYbAd8+BYBsxZijR+uXCgSm6QDPZ8+5mtCJIbhR9+9VNoEPItmqNjA7JLe3/XHlJIgE3GrF5vruYxOkPf3LdNJhLCGKyFOJbBnLHITncfI5ofkAwuWXgphLyQ3TlrN4KScwHJ17EB2Yf27q7rUxKyTBLV1Xq9qiLGwTmU5q7dZxIgjA3VTBzLYM5d6PkrQp5AhREz7luXkAuVre/8ZTeEvCuDtkRyd2xAdt/e3XUHI8kypKtqtpgvEBVRKUhm9oe+7/tSBhMgozTM5uJYBvMoMw45GskVkiG3TN+NkAfpduYwUPKu9PxPZbBIER4Wx9EfLMIIY1tSVLP5YjlfzKsqzmbIoT90/aE/ZBpLCBklfnU946R43IHvj1bNFSjs8eyVILXrmAl5Fxqf9GvWDhRd0LX/vDscEJJlGTCGUMxm8+ViMZ9HxH/MQ5a+7/vD4eC0JYEswErDvOJY4tErh139HQmSLyQj+9nt3VVyoELuRQc+5neCFO5Yzn37z/u+AIEwsgwYA6FYzOeLxWI+i9BDOWR/6Puu9IMTCwlhEJZtYBEci3EU3WBG00jyBgr774jmoIiZXuF3BFFK0YA87Nt/tFmGRBAgI8vI2IAU1XyxWMwXVX9ceqczkJBlYRlsgJiFOJYZT6XH67bfWmvmDQmUdeC0WwJKeRqQ81DKoev6MgyZAiEZgRE22FIobUsgYYGRsbFUVZV4UAYzpoHsmfbjkXMDlXJSfjkOVUrWAMJ4OJTSd30/DMMgQAIQRhgLhAUGG3BVVRIPCwNmdBX++t5gdHYlrRw9bxMNlLI5KYxdSjl0XV9KDgaEQJYBY0xENRMPC58wYy3KOY93mwbChj/ZEKXUzWlhnOVQ+q7vSw4DpzWLEA8LH5nRF2W77kxD2b4RpT6a08K4lEPp+r7wLwofmacz8H9Ipc6ak8IYED5hnl79P4MIddqcNv/3/zf+/8b/3/j/G/9/4/9v/P+N/7/x/zf+/8b//5/HVlA4IM4+AABwBQGdASqCAdYBPj0ejESiIaER2JUkIAPEsrd4lvrgtRLA5IhMf4/bidS9j/Z/Sp437PfgH3j/C+rXt264813zP98/Sns9/xf6x+5/9E/sR8An6/fsT64X7Ae7b9yfxm+Av9K/x37ee7t/uv2p91X97/337RfAB/S/7d/8va//8vsX/43/gf/b3Cf5j/cf+p68n7lfBn/Vv+B+4H/H+Qb+U/2P/p/n//3voA/8PqAf7///+4j/AP3N9s/sj/ivxP/Ur5/+Lf5/8ov2s8z/1n+h/M/+6f6z4Rc4dbD8dfyP8Z6d97vzZ1C/yX+ef5302fme0+3HzCPY/6x/zv7/6n30f7C+t32Z/6fuBf0j+xf9f++edP4Xn4f/c/tT8AX8p/q/+9/1X5dfTf/hf+L/X/mH7pPz3/U/+3/O/6n5Bv5d/S/99/gPyy+bT2aftj7D36pff0O4gFWp0FjbnTsNAwn6y8prD5qfgmx0MoIiRNx1MAERqrpWzZdG/lR+3Lvf8mpm62QQymYOc6a9u66p0k7Xii91cLsr0tGP/Df72i+wRx/EqyWr6DwGq8G46l/t0oJWNhUQJHFtWdm8i3mSRuT14LbY/VgPDkONjUOI/fTw1n2u0f5CojYMXyf2W4p8AESJmEG599Zf+wbjK2wFdKje4amesPbVH6DSIDIkLrtNtsrMq4mCHAnZ9eBfHhC65+qtj3xx6wc+pSw7FosNK6ywUYOkTRND20PErRq6S9u1n1fFfCmUS+fRyI/0VBuXbJsyNaut4nrQ8lP9m4W9R6GPyJPKjwXHILQ+2vkKFFx2tg6FrWfOrU2OND00U5RLMjHuA72Su3gyv22kVb0bZrLYXEjRCMr+bCmFaAyQc+LpuUcKFGZWywXiQGtBnE88UZ4mxYLnvbm+K2jif+LiGMqvddDN+kOekD7sXefuyiihW6nuTJ5wXa01/qU8N9HasGuZILOXDOSRORgyq1HzjMmWcpwE8iZNfgVDe3427DmfD4bNj7g02bgXNVH27ElyhsilLnnnFpFo1bgVEK7FiQqYg1cjaKiqOrjZYTy4wGXMf/GJgbcsyAUVSPRYP1Jf+rrFtKwcvox5DKKk6oleZR92VtLZHcPgB9BeoY5MSpxCSNKfPDik972QDQbcuHL97acSoOdz0WeCRRTq/5U/kGdblT+nysZvOgqALW3JuSoeBU3k2c05gbFUToKibEQRR03vs17qWNi39n914TBSopJcEpoOuUDPN2g2da9zb8+7S/DHVKn42X7Op7OZ4V/Qe7+eglLaIkWPV3xRM5AZK9nrut8Oj6oRx/5k3EhXnmfRYs6CKRu5MKAB/zIGF7C6xFSyGkupAoBVC36ovP0+Ms0ZgnlJd/Usw1oz0Q3/6LVGOxse436zKHF7PK2f0+ZlCfJigsWG6a5f9opKae7ciWmsIk6C8eHGg6fmE2pOVVapJPDLlmf825WUJKwevhOuhLnA6NW4MJDxeGA8yn1eA1/rBKIta57DyOWenP7eYgalvdD1TIrGWoofVi5GUOofiLCqUvvAtpU9m0S+oD5R3/Qyxr6yKym/ZRHuCJMAMFSXlFTpZhJFvsp4zKEEVMyd0l2V+hIv/5kYkLq6w1yD3TryOEn9vr9MKb+e4pdOhNgMRDmz8bo7qGECh0x1AzSECvgXcOg7oBzDORr7hoqXnHCngjC0/4cBVUazTccCwNTNghdbvS00nLM1bbdo4NpeSspeT2d0T/MJZ3tWBdxkHzt/gy87dDtHC7tdN3NHQwSH+ewKxSscWI/rb9ylFyn7jP/oN+qFoVk/eDo1T9UXERVLt1M65fXPYPCupJpHmFg1FleQRX5VhkTSV+XR7pF/s6290gY8oBvff/Yiyjdv04NKyCRcBLNjMZ4D0hP2+J6f1NipaZNieG8pqnOhzEWWcXFMYtStVDgww668bVKfmodjGpxgmwIsRqO6v52eR4H6KZZQo7c6DPZdmgZEtUlVAHsaN9ZGNvT2bIrFwJ62cRMHstyuw138gOBiRlsB1DqyDv4j/uIZi9AZSqbDMLj7q9P/FfWf2WKWXWaRevA+ZbWuQof3zdxtrNdzd7aYXjAQ2MdLaX9C45XzIf/Z/oHJnuZG/nk/2NhI89ust+ZxZOlhlrex4EyoUx66ir1z3aD1cKXwlJ91CunUfS/xRAlKl/52Fjkp9YxJFy76V4ZPPSC9tVJGZ6x6MtqQSp/eYovB7SeMw+MWwmh/3HwIo1BNeAyFd8bVD+3AakONrhl2qG9HQyzVApYU+EjFc9HxaD5Uf5x4cMlfIvz6pg2no2pQ9Q/UbT5/4P1mHavKmW7uQF/JIKQSIufHjTyWmFHJ2nn8AdEQLGkXjUMff4HT2Q6zybeCKKndBT+rwZigsV+AZkyCAHdNqOYxLsqWx5LhBBJ3+wZGu+GYc2IuY9Gv4Io2L3XhkPm5szBSqUWCWkbX/otIEH4wDcaU0OW/2R7Wso0iZ97aOFGVU7r6qBNuLso4KOhLaWd/8LV+hHwg/85qN0bzdLhJFbrm1VgjuQ+y4KqpfCWFRV9jN+eK9dC+3Dlf+LPu9qgd0uu6zAOk7T1qWi366P4Sv7P2tS8LAFDxOp0npbZiPeZ9YE/9M6Z5mrf+8U1Pxbkn8vNHCeRMS9VZHpyiR/bel81brOAyOS7VdPhjN5YmXvLPLHTABEibjqYAIkTcdTABEibjqYAIkTcdTABEibjqYAIkTcdTABEibjqYAIkTcdTABEibjqYAIkTcdTABEibjqYAIkTcdTABEibjqYAIkTcdTABEibjqYAIkTcdS/zAAA/qwlH7DtW4bKoblows0xa+8Kc27MPftNJZabyk8fPNhdcVXwKHpVD2XOrxvtGkmFYCLZq2CS4NoW5d3dCQFsW0gYasFHdYgIlXzdSCjsKBUM23FosEhmsXz5hdE37E2T0nE6DhcRcbP8pS0ceN2krKot8LIkSvLxgtJ9cE1o9qUjgpzhfO2Yrs/vg2T9WFAXmreQSjgqzR4m0gNwwUcWsBbzOmHf3XY9ZqAaBKkDMKls8rYSrll198DQzjYo73S60HqlOo/wcXzX9zN4rOocobY1OpwRUQ9wXXYXshVZF4FykF2JrR0GG04miVAT3eU5zQF0ZEYWTjlqqQKFx7p1+sDWh5L0ChBykBlTn/1EJYH5JyEEAKL9QaN/qz3NPvi8ptvYFiW8SxrgyPA6Anvedznyx5c2ceKgYMK4U/2mCdkSo0fht6apNpYE7hGEnbcJ6kxiA7VrnqFaW5tEO4Pbku8Aghbus3/9BS0WMetSZvJcnW44hr9QJEZmHyRZr2uTlygVgLpk9hRQnecEMoj0IJIaIVDACC7cCVrrLJUz2s6FFhBxUusPe+pxCbaOJI3OyQ9RCIM9a2W0ir9zM+l76OGl0ZosC0wEUYj6/h1c9nbk7f048vrhQVrrRajBnmnt3oy55sQAEx5atik8wyg+nuw9PDG/HokiubHWV2KKAQdJYtUn+zKdaucShTM8jc3EPd3VaYWVsg2h4hC6/CSfPBOhtGGHpatdvfarPF4UreGMfYsgT3EwxeMvFVotH5jpmhNh6d02Xmk4hFmcf3bxQd5HrgCGYYmtO36NmC6LubROSdrkh2P+R23zOL6ozAlDrGH28JMzq+7wLi+l+XjCVMPUMsADw+/56lhMUxLSStqCVn4AL5pCG8R3MQ8Lck2sCfTFrkfvXLcwX5rqxSvqVJNcWXMxe1nhgrNvXIhfYxyj26WNQyHpDH6FKFJwx5bLuVJ+M+gA76sbRuZgNsH87o4NxN7AkFLYQxu3/pjerBcX4/sGLZaO7A/iEr3QT49/89JCED5nCaYcBc98qnaYfYZrFKtQWeR8QgGLmynGhzVQ6+96vuLw2e96cM3i+tW8tSPjVGbs2b+aB3JWKAW+MCgbOjK+yUTao9Ynq2eBWC17+wDEMo/Bq/ww0ghAMf9QliQ6qMQbXKpeY+mmMu703s2xupZXij3JjP+rR15xDt8ziTtZ5YnCNKcY6+3n2Es1gPUX17w0Vl7lsrgCZC6JMui7HI51Tb4irel59GGxim4D93+R2kQ9p5PLCHY3kHr3uvZBc+mhbJI1hh+Pp/wtGSilmOTlDL9jivDDOtOX5mD1R+BvAMTCX4xai7NKXa18xHfIRsigm/BK7Ab2ZAVE9ocp3/A/3GQksvL0GMvli4zhrKFa9DAWCjEaDFJ3EH3ksQKmlocpyqUQ/UqGHYNvFFbJWUjwpC0BBp9Hb8rwo2sxO68ZVtTb3Vd0K4AFx4qqSCWrJWlMVjF4KfwVPmS0GH6MsdRFY0L/VvvMQhaJA9yFzNb2BF5WcUI1GdT8ycyul0FHS80DhC8sFhojKp9cVEy5yL2FCZVkBFtKGTvQiVFSjfDZKl8Y29AjnVZea+BIATHGAceSVG0PZh1RUKjHJGrHqSVULWhEmXDgMwKGQ8Syothg0hFzBc16Hd4nkiO8k1FwjGKJcfIVRZ0DyzRwcKWmT3NQcdXQuFa0jEioasoPrJ4i1CstdlukKYkTePF2csp1WEj97IQzBT7rHKb8tb1XrLkEvxbs6mWvjoNnj0mHGw9pHaZONeMqg1Ig/mZNofCL5ykaDin2fFS/axLpZszqO1BP1m17jgCpT4s4GF+oOPXvylVkRD1vge1cR/Xt/i3cS8Q2FsdD/1Z8M93050j/4/Y/V3NGK62kt8SF2kf3PxqHy+Y7SZ+SZJ/3AdikKT37vlmymu7hgyInrGQ2YocMrou9/S/Y4mXYhuVy+oOsu6R7es7GU7Pf/xD7AJHHQX0NSF1LWc0YPGjgORYKtwv5XtbtBXBcPYJ2HphA+tCiA+4mSUWmrAOlkMGFCyf4LU8iTlkDlyn8PiJMn8mdVVgyiUD9rGtKnAsd+uhOK8NwbOEeyJ0KdWn3JBJxO8NvMzFfTFxNuRj1idGBMuDYCI1yAkA10XdfFNiVk5sAJiR7Gk+cOWtDlQxhAH++yFk2n9E2KK1mw1XfeUG5rJ3vId+PP6dg48fPPRDmqjBpKNL8aTqj6c4SMiSTPtsi8IF+cZJAzr8O5tuwmYawNhZLiHKXq+S1khB0kolXRv6IhOHX5XtkFr/Z1JQporJQx+3p4hQfJeJ98Q4G1hhxcPNhBRDgcCP0l5mogl6Iv57bx+CF/Wq/wrfF+KTy66KJePU/ULVNyZiBEQYLB7hy2uQCEKqXLLhdAbMsR+ZRXCst+mooCmyDQ5sPibkmkmFgPf8JpdVM8IFXO9XOU3jI1seO+mzqNNw1u3i9a+6tfgnVgiU4QFkAHSQyy8xvL1rfYcCU8+Mf/k03qkqNbahHueHtmkO5JrHVCWZp4iEbV/jzQEr9Tfrl6lGio/+YiLPNt54L7SBAI0jpgCW6eTY6dNISL3IfOHJq2aO3IX3UuhSKOjQe26bvjXSCJVO5MfjGmJ5prT3muQfcXvDPvUz/eR7Ee9C3zWqMWmwbnQWsZaYocJqUn7OL9W4m0WucYuXKoOWgt+plZ1jNgAnB8CBgiYl2XybDnd62JcTxXh+5K+OaQuat2z/ysQfialDuepOiPgRbwKU/sQDdJwJswKe10d/6imzWvknCH59Np7tdr567kT+gl7A5pqB3IBgRkWydxa5iSj9CRtVr32pGvSlwpqEZq6qb8xZI8xSpS/uVv4m2BlsP2JuNPFfJIAYYxGf3FVl0RoBjG8Wgcu+1/y/IlUjnw+zGd+mkhymywK2rKlnT+Kvg7UdhJl9BSvPw9OxALu3m7NOa/mTU+nOmHCSNQ0fpSlBK6eNK+8/aZpRdbF7Q6/6K9ha717a+EbsX3oFII8hTC49HEu9yGQqQ44JKhKnNwEAHE29idX0jVkjaqvFYy31DTTJDgD0/qDvjcq+E8EX5O2W7RZTPXw88Om9dbzd9E1B+EWRPk62C8OTQTmQxOxPt9OPAZOOdXI6skSSe1MpAwHiIKCfNMGx4WHLt1rrqnX78iBZ4ZswQTz1c24UemhiAFr5azYjXUY8x7XowPRGSTEyCvszJ3VRTt2J0l4PqLvyo6Ox7dgDjZxSVKph/lFsqnRs73eZbPcVvI5EeXnQR+CvAJcSq5J+A/eAztTIQkkRQYZFfkoLOX78eXRueCfg5Hu9oguT3qAI5yghEPpjxoHjVf9mIDfYp6XQegf+2Kr27xrsKDS+XWTdXO3lI/cVTeSppFMh8IJ1zTp03X0SQ8dC3mTrVYbVE03K/dC+svcNCup/I6VsDL2YzBvIr6Db56K0llsmsmpOkp7QbxIEIxjlyVdxTWQPiF+bGNPw22cUbUi6K0um2KAaYqpKj1s6n4bRPrbpbiu7NMdxXf/ceRk05Cb/4ad3s8zA5Ht1fJEhZ8Q/QTLHj7mNars6iUVGswoDR/fGpXUyKvra5XQNRBvB5105/pwqNIbJRrygeMI6Z6jh8+pY5H9PZPFGC3nuCPEToNAvsp80rHLaFZAimYkMQjPvat53VV3gpAPDeV2RRLrm1+AR2r0gTGJcng5zio7xEPsCCuRa7h4SbI6LOPbfoLvF3vjiWOTRaQP4OQtWPnSdM4XPSD55oPS5X6vUg0rnNVVrdHJcZB35eRxovkyheDdbJoZORTufdwFmBi9O+gBPpljhbQrEITvHmfYzNl0dE19irPj74VBri3Q4PHFZHhupv0agPnIRoqzsVOs1Ygl4T17O+aP+3jLDV4mz0pu0cXaYBJplAlHwyJl/jkzF6OrPe+PXVPTWAld9R7L8qLS3jNEam+KaIP5Ma5y6QS1NAnADwpicg/zGFRpajs7d6D+wQlZaGVJe6h6AuGpKeQqg3g9hn43qE6mNmKOrHOYuCuYZD01f3dbsRCY/cGrxqRjvx0TLR5rNjIBqSIm0oEI8Z2cQEJx7KS/hyNTADCRDE0/SzhkXJe7/LveFDigcommNoBlnE6ceVqjn8q9X6WHzntxXxGgeLbEkM1YHIOx1XgCfmw9jkdZvfkcX0cyxlWoQ7cEoWoMuBEqBwCIYkyQQ7SZiuE/btfZ7+EelViO6O9rWRG653hFy0IrrHVw/WXnPg4v5Sb+5zAy7cfOH/e3CGose6g2Y8lNjfs38P7sYlGj5KmmCLDc/H3Yxa35yr6ZsTCH1K/DBhi6ikGliTlMSfxhzb49pzMZg33WUsuZBrmqo1yJUYUC0A/1IOZ3hdEau2iDriTiCwa2nYCEjVDOv8KZfPRURH3WVjvMQGc5uMoCczoGQ51cDUlVsLRIe5wfQiJen85xjAG7Bcif0UpGrZ3pmCoFWsgCgtpIt65FDZiyRcNQ3c7c4F6dP0EvRAyNQjCbxiC+xJ4BrBXqaD9Sf3sBvdeW1x/eeQjMCNrgg7xquE+yQuD3Zaa1nFj433PTd9FcW83rvywhVGTqtShG2EGng5f47dbaD0nFjPvA1pdCUzR0B/Rei6BSVXojIlNQ0zGSYsUr5zxAJWUbOqsCZeCyQEc/8zOph3tw9IjazdvSRJuGqMqfJLDyd8lRWLrw1O36mKmpYreWJ9/fHdXw9654JmPl9ZtHdU0+mWD0sASV9JwkN/Pf8HiSW/1CcwenUnCtix1wqwc39I/pheF4iRFsbMfg/LZycFz2MxPxuBels/tNZh+/zYMLlme0O954ADj2id+rEDaK6VR+o7+U1ZfbUkmNuYnen5ALmBwKqc2iXrGojIOyxPWxTlKlmt6GF+I+6DfcYmSqhujIAoDWV1kOOE27ZrJhvcXLb+ZFKj3rk+Y04nbtHV4yRwfdDIa3Bp/iBFhjLIGqFDl1xPW8D9Qj4hZdSCOU6AXzAKnJhyH8g9e+HnyikQ3cZINFXzg++sKlp3G8kNd11T4MFcJLRVuO5yxLjEMAXhlBx1mGb+iS9xZTpFgKAWYx2AxRryrsJ7F/om6KrdB4FRiMrCeTn2gEjpM1qQEIA8+iKOtV/1/9vM6wfg3mT9eBWF9fKH5Y8PjL5XjgQTjklVBA1I/U2v0NCMBDH0lXBJN5kgJlV2bvLbT/hvT1AnfhHQKy3HTrY7E7QR4+RsAr1H0AhJM69OI6tVTXvAgndhGG5CnG2b9Y4uUqWSHxRTDPcNz40tcu2iBmaXlgEaJiLvkfkVIHxU50QYt1a1f+Tk7P5BSJSOcJuTqaJmTXfGRvI05MIkC15elKTwCZO+9g2bWEqD5KeUskwZB/BnGrQY1S+5/jHICypjCfrB9/HqKQE8/hFai7Sd9VNVtz4gNqy0/qyAa88Y0Mkt7+nP1SjKYlIgXD1K7Kh776rN8GatZcx/nMqo/JCYzD9UodIZANm9rc4vgA2X/xwWjUOvjGzuh9oai+kU+MAOu/axInBfQ4xS/O+S24rub+sUjCV6Jfaqg8ccr2xsri7KEyrqQQjzvusf6/77S4ZFI7g3NauiP+xS0f15KIlVhmJyCSwfZp2z5VXfzEsGBzTmuNhO/udLsuaE083YDIV0nC+iiQxjCPWm6YB46pIjsyZqHh1ekdpESO7I6ij9XdmYDe3eD5wKC8rkt7jzgfny21+LMjj95L69OWTUL81bJtTpivw37HMZKV7vWABHuGtMY+h4rhD8F7iY6Y3Hf3h5yU8PVzRmp+5cX7wAeciZ9Abc+AwykK5ReFXjn2iluG8ewGN4UVJRGgBlAI1CyhUAP7iXloDCcuQQazlvS6gSlhyT/GrK5cyaPjT2pIacdwb0MWjHEz3Qb0eKOIOPIIuWfWQPZqbLTsu0Fcp9SuYzap2whpLSzusL6gaKU9Lxx51nEOQU5rb8jpjz9V33w/qWSC73d0qsGEdLhsinyLg/QeFdm7Jei/+HYRACfkJWLkMC/9/STcVwmxEwwYkm8uVrIPFWLSN4bp9e9gj6HieYmwnS96uIh+vPdf6ghWd9FFiByO4CC0NGQKfLEPlQcWXRfmuxybxz9vztLHbSacCVNxeu4RYoBL15uMTuLApXQQTX+dpipFZOwKYct2PirCvmltuxHJJIqrd9eMnlZ+3idXoKvU+aCJXnFuUta6Gw+SKzI45KEgKzXfZvRj3UoAhuZVr7/BtBTX0LoBBDyjTw+5j0fP2vB7+CPbo+zVk1XryEGWuq2VtOQgCxVpEE/m81Mk3cWD+MwbnJNFRzXoAS80AC8ChQ6NqS0NPgewQ0u7oc2XGpY6FnGj4W6Afv1P/lZ7BjcugHVKeOb1/G105xCu+YfkA925tmYTO5GCaNFQZHE5o3IO2HynfN0mciEG5fEzcBs/bygUnndl5qALeAqZIn46XMjrz/Nl2oWkynhUhDBizNKihjSfSvl046UYdVCig6MfBz+X8GRKIrColvFezhXbx5cicISfyUDmS4m/SL+Fypuo0vOeszGARuQNvPp8vaeoZmelb6/X8/fRb6LvOsS9AtiltgR5HypaU6ch1wVLMe0TYtzi6StTfv//1Q7R6BMwLYoeN4K+SG+Y52NWK6GSLA5nuR2GYw7XdwPPzD3PtixxI/PnK6gZPi/fnh7/YED0pQkcjvt6uFT2/7T94ZwThXpoAb+OZ1KAA86DPxslvZaNOkgc2YLQENnnYkWP7EOYTNFYoOT9zYEeFxMQQ9Qt+XoXK1ziY/yMEZQpYGQV6B98DwxGgh87e5JA25gtrqBT35xxs6s0S+p0wb0RYVgjAAWRBtxRfwvuSBqAX07HSrpJcdg6X/laMTa95ZE4ozR3D7m1J3F7RMfkPUhTLWhcuGyj2sPYAjSW3V0FoWdTBOXjJJP/6ZkNeMWxvLw/Xlhivkz07mslmeCteSkDy2bqGEC1miD4JuNtI8nnGygGDLbydITfIM2nL5+vQqXv8uVBK6w7NP3nSAQnyAMQwzOZhPXZA0dn+QXBko002j10mvQ6fX8Ra0ua/xl1KQRr0SbRMaKSmvxZbX1+sBFrz5FSxdpwhUEvyNnvHCkaQ+A0w038q2mbZvL/sRFgKH+2E05YwosnzUPZ51QUmJFKfiJRYK6YXqdB9DViDJbn7OCFgvq9Owy+O6ejL2Veia1i71BeTyT511fvZOu2FGfaZbQEKJsXO79nlIxl02fVbWmqI/T8gQrbKojUz20S8BwZNzKqVML58Aabock6/9srPj3yAAPQaC7xXz2MbWuF6wL/shr+HcUm82TxHydbI/8FCGPXCiKCTex13UfGgE402TcAtdSLYZ4pIRTNJmQiyAI/gKj31PNWyFrGaAYc/BHP0B5vPKKHWeBK0EJwBNwIBYUSzz6prLUPrez8p3Y1lClzChOATdkUquStqLqonc2i+Qcq90mbk1CJXTs9FL9UwjIUP77+5xGV+Egee+dhlMd47EEzpdS3FIptSwea5cFXke4gXM06du5hSgzoHB+60SULKSpYrrOkEKUIzCXHCEI22STYQ6Hqjc2yhSQ7W27sadVFKrFzcJwKEx+cOZg3aH36+kf9e2N8bjNx4sinqLgEihMr9XyeUxTIpGM2NW05f8bEOrUuLr1qxPuFgV3hxLyFXamMIu5PTyv/XtVMI8I5FVU7DjhhJE/1vtudmCb3qz1Pj85hy+5arlaaNgnPotBADPa8JEuAXqpLTLuV4f8FVv1zGWJGJQsNOHnXvsaoYQhJyZkJ8gYq4SFPLmVVna6hQ6zcBP2mRUnQiUNj0kzkjbumliuzDOfyoFpm5q78gABrfUXIDoGJ/TjQc++Ifms/o1RHz7CGgOLcGduOY7ut5RokLjz0FNV9q/w0e19V6ZIZe3N4RCREt6QKwIIM2dSFEHCYeb9zcxoK44H2CeYePjGDfd9p173yvIg2bpZN2oVhjuQZIeE2DisxUHZ8MJTrDRdysJ67mGEcdTKLz17ZmGhotBOppica3uMYFLhTCrk50KB0IbQevFmZUgp4znP4/e+qlV+watgXXr0WIYH5B9j8+9sRKgGxKcBveawH0TpBNI9EKL1/d6V8Kvk4FR06eNL5bsveijlOE4B1tnJvsQqT7I5DIimFL/av8iCO0SISChkKjgnuRS9GbarWOhvDvJWC22zVJzu3alOn+NnY9HYhqJHSHMg4l9sLKCoGM/Bg83crNmLQOB8MEtnZhMhSpqf2Fw5a3CwGmxTvwSHt4JMSMBcCddrGxyZHnPiG6gXNfPWAn3DB18GY3R+73UxXoiJBXA0BYVP0yV1XPmp7whRGKGzItzkCTZWAOv3/m7GZu7Oz6SO2I1/XIYhrucDPKn+jG0rcVBqZ4CB0iifqMXAMX2lUsQZkVMgp+PnTZdY0B5wXjFsYJPlSaCTMhWkFhVg2+GGno59qD/p7c/AmJU/wGth2mEhnmMAi+0UD8+ZcbFDqGiytnuuu8vcvPtRrqm9EOy2gee8kAMVwRTnMQXQpEgh28cvt2vf6APMQr3AgsWKxefm61crK4a6mTxVGtKQBjexqu0n824TqTDzuKy43i26Gj9SG/7DHmYlHGRXtk30gd6nTuS/BNc7lpjBM/b+Yumshj5WZ4fF1LKB/kMjpaGIUIlmoOxjlWp0CEMLrIG+mRGcN5VBYQAi6PFAC3vWXEkvxrvCCdrhhlKV+Dl3LbzgKBSgpu1rNgdOrYMbOIi+cY42fowmq7HqkP5HdiKKLXi1p3lmWOIq2IuGqJmNeVqugvdvOrt4RemirN4rnsJx8HibM50wwhS1KYtiEIak31/9L2hR089XGWksuktCWyB7Q/EfG6hDUv1ZdYTIXZijfbt/AnXg4UYkwctKb3CncxxGZnfATHAbHddtFRl9a+VB3nbDAY/k0DSQMzPMoO8WxcGADcg3y2R2ua3h7jxAwiCNWN81f2IfYvxSa1i7rQyPhSQlPvU+ICSScLHFQOgK9qur5PEZylW8rPCj/O3QNP92qz+BhMnChc9r38Zk4qKh5R98fpI69oI+hIyumSmwNCsxweRyJvcRmmEq+cj1rKtrI1a0iQzNzOMHoS61WORUdYvnao6shs51j/y3r/H9Zs12NT0FS69sJfzUBR1EqgKi8Tr5vw3FNGoiGVSNnq36ACHXOCBsa51TXU8DZ6PCmsmbZz5TQLBAsKj/2kXYYqp4rvaWtRtvpejLKFKHftZUq2pl4jEAe/wiNOhumgmIxh5/05wKupufNx3jCtXVYAWR7pU1N2wPLzF1fwz5OPdvWwK7HzKYyWfaVvyrvS1HnolgamSeA6T9Wt5gaMTZntyJmGEgJTg0kwP8CzemwP6Cp+ZZZHM8Dlu1uJXDaoizSLXsovvccU4GTTNZMZSTM2evmLvRGJXXDpqJfcThyI8b7OqlSBTWm67SkbwFzCgzp0Inh7FIFeWdWtP6GUdiOaF5c/nC6GiQ6ZtYDugsZgAbEeLRjNpqJUcnWFTsWZ7exiODqRWWm9J0ZFFM3HbkW5t8DfQfgqMsh10n+h3fAdYJ+fgylRzuPpHrMDfZ973hRuSVKSEJT+B1XWLbvtIDDeWL98eIJKbwtnJUDTMCJcHnWur31jguv8/H8zLxe/F1L5MelpC3EmTQQEjtyDHDDkUdOHVlfJcWKtDAueuUTr16R7EnZSYEOR9UGeIwamB0HUEYtC7wweOkfFdCvqbMD45IbzbOgv0fRjcLW/wy6+hULdyeoF0U7+mealHZWdQzS5EN/KLmEIQTeSFCxUr8L1Pd0z5H4E8YlMsVoONZAQDmGC9I/a3DrkJ2NTDIGuwf8SUQCtWqxoU/xHOfeHwna8/FvUOeCbB9/Rjs55HL3tIHwmfiI7DBIZwtTNUo+DR0W99oLhVS0okLmaIRN0vqFxfA6j/jn4thVv1VkghPLEOLqFzmGvItPvfJhZYDhSFHLfQgxwwTcA5AeEC5xj8hSw3SDGcn53csbezyIomVrOl+jg+sCwjVuMQ35j8y8dciiYDLdTHRs8KnG2JCawXzZrBK6tzrdmD1k1Mljnp/PHoXD6ErveU9VR73n30EhumUz8Z80mCrQnk88vPdjeMamAoEnoV71ERo3OoatN2Ur0pyxV9R+YNuoiHMTuLhQvuqZAFbsE5hPBBUn2X6FJzIzHMTYc6HK6Rvrrg5k3FlM0h4GjRL8wivHqtCOFt5MiPQqG7hiRf9Y9p49JmQZpcQlo98BKJetmt6pmoYsFjK4QPzoHOePqUdtoxsM2Hpc997YN/iwap/y4ZaG4bJjHtGbbSchv2ir+3+Yfz4Tv1aemJwIs1xPWewUAvH2+J6wDbgpR2N4us9VchrmqIcfZWzpgI4pIZggnPfJmoBsxhlhNrFHQ4EGl5QiFNlDLQakebU5WkLK69kWK2rhMTZ6xkEUv4Ex0AgWMGHPG3B0rEhqYWUZzadHkZEGeNvw4rZEuPRcDzC+XmolwUv/Oq8B6WPfmNI4XUl5K1fTGN4JwWxlzSF4Zn04KnTipDea8K2q3xPadyIfIx1XKjMbynycC4LWvQvbUm7qitxfG0cZxQghkI+kGMrEFYUpwEsopjW2Jv7T9zTXEiqcqC1QEdp+ZAvN8j8XKQB7AbiH1E3eGd3MSmnipu3LwwZTlvdbIx0RAV4qt+1buk3sOOsm2w5UuL6d1t/2+/LaahhdzXs3Jpfts71QbomYC3/7fKQ6UXT4ToUbl7KUYeiT1N/B2rg32+tldbsSUkyD8MQAdbHzdf74ixdHZBwF+8KlI6ASlxaSu0nVNBAoOA/p7aW6rT7hqNvfH4lvgGmVtOKRknCbjDbOO+gk7cgBBrVNYDWkctDI96zdc9qKXeySYTc+jVvuTzl6SVaDyKieAqumm9CKtUTrzSjNEiKGh/5S9VqpyQV1a60tfQdqXnDesJRKlXAJ35X0RTLP6CrtRwCXZKguDJUodMVsQiRp4zTftSZgXk3uRzj2peZan99G5G1IEJoZsdGsJ2PjoAT9F5N5f71/3swkwnHZb+lXGTr0Q0Hnos2IHQSFaf/55MgFr9We9pZZYqAFwUGQSruzgatod1VWDJs45r+qcOhtECquhCutsa4BNyODG7EhvAg6dCzRXEX/+gw/c5YtOZsOmi8CfH5JQ2Plo0ECFp/UpCS6ELUUgipdHKj0+MKBajrs2usmNoRmsL9p+ZMQMUaWaSvnGFDxFrb1wgRQIanxwRw7H8iJW86Vs/9xIFA3LpT3Pu71lMDHfo0INFhQWmUPuSmjlRllWwmZBduGRSEWPAGZ3klI12o99KMjwM5lvg2ofw8CGoAE2DoG8qFT9LMtbQ4b+lSEdwe4rgx0sDS6O9Uz0Gm/CUeTseJAQVAFgrAl7vM6lgUHLlcM1yJtyMblWXkJLeu4OZo/XDMvNr9ghXssW7GXOatXt2Ha89vm5Vb/qbtBEP+g/rSOgvY4TU68oXMS+bgRGdYPhoarXBthZkJnngddB5ZBQGQadcbdRXZP8z1DE9iNf+6zhyj0cjOwjL/2YZyLbBnPanTqDs+gzPRqm6bzyssSFJNU2j2/MNy+EZDupQiW4d9BSciPnFpt1vXe3IDxDXetvWqc4PwNCBDu14eksmv7rR58EexfoFJf0YqU63js6Ea0Vv76JnJFv/g770eb0zmXwH7nACFf8spf1HkIkMMNF3NDCHcZyeubYOLl9vvvBj+xJ9mwp0PueeK+ChLNvxLJwqtc8mrrB//9p6eX20gEXkVTbY1nYGPplNtoRqaTY7ZZ4j/lMlfE6u4Ua6e6Sk0zFW9NPIId6K12pyi6oxxxVwtxJMKdIN0JzlhW2CqsewTOb7GqqsuGDYMokqe/pylCNc7sEfKy6J61o72R1Urz+3QuxLX2jt761taYpb0TuGMJTtdBkbeAk+bbEDoHrGbzztqRDLGUpZbzJR1QykLoEug13T8SM+iBOUuJlbTi7XjT/An5/8CVFo2L8dS160QdrNkzt0QAELUKpbWDM3y88XmTfpqRZnZn8+jA2EBM5swI3WgG1lOCxMjx/eqt7P8fRDvGDjFxXEjlBvX9GbbqH7xyq0+VVpx8Zknx7hHluPECnJwPf5iXbExrqPum1zhUv9q/+nIpDoExbG2XzNKqN3KCQhVXd+/wwj000jegutS+JFPsC7wnil3QE77TmvB+ah6Alz2DwdITGFM5wljicLhPQod3BHa0w13upQ0NX+Z11HGoCkqKU+eVjA+Es/IIc5SCKAtWAoizv3ltG/iz2J+xXK0aaU0RtGFCCbab9cTAsP869p4hy4/AXn/Ajz+JpgwrTwpkoH8tBq/YynWVSVEK+8dolxvPcFTL7J6dpS5V/PhxyoW7AzsgidNReQRJyaCfw/0aJgLH+4HLW75476XD9zVUPHeS1w3AbP7+W+U3v2J+9+4nb5gNH2kRSZZI1QJFhgM51hC6owntLX2pydXWErGITNcr05soYYnEk4dPlkOK80wwsV7RYOFAk9nrpCgbflh7G2lXKCv7021vd/CNAxJ8tYtMOoK353mHDrrEr6QUURSdYdarfC3CXbwPuCa+XtLrC0ITFfgaGVFgivRjvsfVBEQoStSImoppjjp5AdZPTK4xFZABCSwzjGjHuy+JAoInE4zpcY4cDPVwpK4I+QA7QhXkz3Go2LCI8msAwraLL8NYp1/1yhjxg0tBIL9axK98ePqiB5PJ+zOaUnZCQjH7g/oH6J5p5eLe51F9fjKMt7SMxrsc0/tgUvleJfMUXbTkZqPonPEqbxbpJ7u8n6YuvB9OlRA7MzfxLO4XufWsUiPCxwlZaaPTFOYb2HRnsVmkCVQ5voWORhvz7E/lnRVhFpqeLEdH45Y94IQnuD07SAMMRB4/zAQwAF2e3ymub/yruVblSAW9UAbdRUYZdDcp1rqYoKWK4LjwHJ5Ri8P2Wa94hLVuHNAq0emoFP5zNU+bTNe3n6xN06yKM/38p+1hRMhs3F++Zf9VFI16gVxgH4QfvlqmITm5mcYGqYyz9QfE8BTgSda32egHsWroDHpzNyPa5NAQNiGLtv67TWuGacmK5RacWeokRQjqJaOUthAqnW3iwzm67vw83265E0spwYDQAbMQmStjNf0npiYWlEl110U3UaTN9A9ClKVY5k4MxJbgwWp5MmkbSBYMG4jjoDHHHQvKgXGK3wpoWTXpn3HbOXHayhRaLGnBOgsgmx6TiSU/2XvBlhfGS+Gf3Id+qwslTlW2adWGYR73221VploZqV2m0E3LKCU6i/atNwCaGoTp5igOVS1u7vO4lifdEgpPn4KvyudHmvFs7mNNxLEM3kJd0tHoMA2+dRO9jIuYZ21nbAnuGUCklyqii7pL0iKB+VIdo6rRDQgeOZxYmbQClImSTSwzyxQ+Sx57BLN01ohQGB7ar730guCiV8e/4szlAmEvPRfOuGF1B0DjdyqsR9HBJJw3MZG+ul6G9CEFgD/hIcfKuwpdUPDp6mTpEMUGYLPEJXT1krg+PV+obSax/pWNfXGXMKZaDQv9m5xMVukj5dONF5k7gkqRYOURb2XjglcEaKEjynaflUci+zx6Kiyno2y6WS6GHOoxwRAQJAgXU9RPge7D/SL//+HD//4ay//+FT5egTHPWezm+47/jz4K8AjClpkfznvnsAS+RoGa6Bt58ZlkQcY3ZRGWkT/h+GE1r1cZXwqyILHu+0HCHDDlebi7R0NRWkwthRRXFYR2x7skQyw30QlrwcQUBEhpIkqKqiGmPXMHx9SckI3uuZNFmBkAZy17PMg3kbE7575l8s1+/ngIIQMQegJSqCCJ94H9GeBghtisfh7nZCGxQ9c8R06MpYjrTPRFd5lI8XfYlG+KJfYN+wpvdXD7VXSnTGz88XgNb1eYkPWSbgfkngveHM+9YirqTEtnISZ6P8WBqGTnvV+uIo/4r1Yfp53J1oWTktpmV51hfYiaK2FRfZ6uXwpzDBoONcXL2i/YcMeOKtDG+FtPn5NYWZ5UNqrExrCxe8SO0TqjMOV6V9gfXOUQ8YFt+DcwBOMH80CtP26z1XyzKi/Qr30vPwJqt6Ycd0/HQsBBn/O5yHAOBo45r5t0oRBZTAwIR8Yq7s3fxOODHVugC53QYQYFGcqP1D/6JyEAqCBTiejGsz9UIQY/wg0jkpuetg7Y8aL1p8nZcVNBN/lrDBpazInPMJajGwuwGTUkB1FH2x2/0fmmGzgeKS6wShfYgcJasS4tSFCGLohxQiv/jhVd72B4ZKQn87lvE00gICr4rf1rCN7vQwiy5DhYc/KDjsUd91Dk48eECEy7q9GCt8i0oLPMypP6zUC5HFmT0ttpNDhDNcJYtU2edsRZz0m1keS+8LO5N0NXc13QQ/Bv0Wg0dbBwkY9KZbr/hYtRu+vqaozlpZJdOzoTxPJGR7gVXrjekxUevTr5QS4nUVjCM1V/UkOfI0t749xqmdFp25kqBMrfDS6Fw6lzBmvd3mM8P+qe8DcQQBfz1lM/oQywkHP8LYZFvGLrgwjJp5bkPf7N1zfCHtG84DfAwz8T4yahBRTSXtLQx/XsaN5PyDjx8KZh4wqE5qFv2XFAhQyMCZYSYJvS5/7PfcHiGjMPQ67SaRQI1YlSbgYYKOR1tTj1t9qw7jFu2knJJWKoLvZbI1Jd5BTNO9uFMQui15m29p2xXTSLGGlO2E9o9ozrYEMpQ17uHzpPKet5s49UgGX79BEsX+/avPrIPwwr4d/qpJA+mpvMOmDuEnp6BxbC2dS1GdEhGj8gibtAk1xx/qofEKSsjyhhyAJYUTUFD1PxjHp2Mt8sR6DQ8pKcuOXQK9MCBcbQ3PMW1aOpvKp2+8+uaz9DkHRJgrugBmPDmgAAQNPiLmWhp3dBVTQLbQFfO/RJVpqYaRPQxxYdMjO7u4jYnCoTiOxzBobTpgQhD2Sffy90l/7K7w39TuchXjVVGwX6nLmJQ/2Q398gbXYsvpxnNOjC9elO4kOjujdggNWhztOTlfvTFrSl7ZqMbeqp4e4ofKotA+zKjjwisx5/c9N4ruxhMznK6li+lX5x5If3mrLOXQvgVw5juokLIT5SSNpW1/mmpU4SEQHSpDONRpT3OU4brYKgUW5AmkDPO9kF3Nl3s8COE59WU+NW88tW/qbZLCgek9DhJg86Jd3XJYPs6iaTaIsx3ELsAzvbuWrrA94lQKVcjnHz50ON2tDokXJ0Ld0PPIkSjbCsdbpqbgYTS5gLxS2/KyjbTYyIjVoscTrGFc897yAO7fWSDmpjvXciB5YjXO6npQJdYHG6oC/z7SRKFFd6eZ+agfkibBLadXGggKZWuJSA10gsNse/TLDZEpb1vmxgBH95jhncBDBXBng8Rt+xP8S/siXY1v2wuZKX1xMnzCGofBUg6GHR0ulE2trT1A21gTlpNlnM3QBpFGd/QXq2NzpRcxu5mr7LnBooHkJcJBhC7rY62XyNr0OZLJfo0hOwvjkx5CNEWsOqZHX6CboE7uUZHgX6l5E+D6V+W2pxHnCjdz154JQaIrLEhdsIZqid0et5w81DZYQr07YGjnS80TeY1If6YSuPZqRiVlQRUjZBxenSLnIfSx9FxUE98+KxEfYa4OteRd9+eFBIxi+8q3/XWJ8iot/j4g1c5Sdj2CbYCGa6CnzbOba16xs11UQWfyYbgUZtz7NaoK1CVLE3K2Tdx5B09tb6jnvvsp7iugtvMk/0bjMABIcCGdQUtGygqU1S91ASzz1nQzmlxtrTxK+QhD4ODV5H0Z79t2guSCKqP50f7SSj4xRWkym0jHrQLFfVnuYSZOyIbvnqV4N837DD/GtE5m1Q8NnZW/DRAwkkXvHGqvtRfByIEntG9hL5TdPphV4hBTCgMOHHFNQy288d7b8+BVh1rCy7qhMV/jCpZd7thE3UXxTmhwy0xC2Yl+LgrxSycymI5XhYzqEWyXgwrKfVjHsCuyZdkdsKjslhkP66OjHb23UBmP4i7W7jdRP32Ntmne2cwpRIXRXAyZc2g46rlR/TgBYguEUMnFNk+5+nWotbftRDZn2mv8JwxoFzDdnuN7L40rTiUuOHu8Jab2rB3qVGFlcT2pa6SM7L0ka5cVfrHy9ZmNg+wYy0KRR0FbfnS0NrtjeWvthQ1msqf4F3zcNn/8C3aQyFuAV+Hyx+8Na0CgRDTuyj48b5JA3TPVkBgk99NVXnEbUYYCw7Yf8UyGZKJT5IHD9HP3AOvdi8GjGduYv+lEK++2BIbFJL4XxvwJgQOnoSnQBgKiZ8FJO7SyaAUX0S9LViz+trq7rYq66nOAsiX+P5EohF6tSl461aFwylVaBh70F/d9KOykUpdzAAaDJaq7xxfzT8qoElDK/MQtpnFAZ+bub/icnKdWgwQdSccxlJPl0Ixjm2guHDhgX5Lkm7LnVQHPMmqeiNCj3jCKpl1gpRPIQKzcQyn+RInygOzY+JJA++riU2axvwPpX7HHfJ5M1XoaZpvPhKTVeb5kakwD0HR0ZYODoSOlhdHyrnC4Hr74EUphDFSb2fpz3SKHF65yNQYzuciRBA/wUI58zlkTAGuMCrne2pCLNS9UVuWdwaQhwVsxxilT5zgyzeeU/x5e3oNuCkzXc2dHg6yy6IJp65tH/JttgNV8f+N+/07ub8KRMYRIn1xG/AtxfQoiHq8v4H0i7JyR9xExL8boWuvYkePIF3TjWi/eOC0xCjFJ8knCYC2KVgItOI7oiepzCBTp54J1dLbD+DZAXW58uesHpQKPW9vo5L8Iutbm3rBEpc4GyxKLtcE9K6ymSHy9FpdDnqxKrgP0EgoRbm596rclmm/3LdZ5gizpCVctuIg1Hzs6Q/6XT8WN6uPkZe8cACHX/K2gTrkL7+2eWf6b/4zfWv4AGQk8eG1TL68n2YtAHu/YG9KBouAxTzODqAGJ2646blHDk1Jpz0VB0B4uVP55cJP+25rPj/pcexATcdDZ8PW39MBTrZXy1qqgnFADsxUNZxMXcGxEsSCmxNT7idfu5hwgJUqgceNdPQAumsbugOtvFIsHLwVkilT4WGmTcOwJXILSi6g9OZpfpo2ugh4LR3L0F5ru/TMAVwoPSodls1ogT9kjnFtCJiS8vyMf3fQa/yE7PzM1yMYJY8cwDsRiV4AAdqS4QbA70n0Pl+/ZFeoX1y+L8EvzXbKARqRxA4mtj0FoGy6N/C2dyZPXxi/GIcG4sl0gMDBE7EcI6Kf9DlmckU2soSveH2pgVLpXRM6v3OQX9rM7tmk8oo8ZE20sP/uuz///rlIz25Wmv40dabv3WOuSoEdMAwoPH7wwMT+9dv0oGGtkfAtnoP1rWFEFCU/wRGagnd8qaICH5gj4atC0I2ZBwIqcx7i4UCqRmiM+528u8smRTEua9zXXFBfOp5g9YONlpf29XyRXv8amGl/ESUkepON2pNySmbo4z+Xm7PSidIi0aZdsyMyD2PtQGgf3QwxgYpagPH4bSI65RZfRTGP9CT/F7RYVU3TVXBvztXy40gFcJHWB93nvjFidRODnENjKtGpk8PThv4mLVvO6+BTpr11tJhlatdvx1hGraIl47IxSXUMtp9F+tZEm5+eAYuOp5uqk8pd4bOzlEjq87VDxFT2wPgFxL+sMLFOJ1qPPIxYARnHPZL6E7nPondquVafsQUnVvqARZmIRx9pZjwYMfLVOamoOUDl4jn23zMkeA5AoDVTWafAVqJwXXn3feP//eqf/72if/+9WNw6XZ7uHZYLHIeww78Ky0zNNY1H6C6esFP97ZEZsJ24OJlYyccOSKfdlZ/0tr+jKee+MG1+QfJg47tiEyzSOnzGR6XaleJcIFEX/UK77IaUTDNg/xOdz4Wfjq4AFmcJY2Uc+26Zapw+OHeiKQJVrZslWjZfC0s/rYrL6QBlSZWMVvWdol9to9fHvFeGsGmdjIX52CpfBRMqJELLWgIAAD+jhYwb8y1BenarnjaGram6eNbdcMSbzBZ9mUW3DpYp2gQkYellM32THZu+9aY+GHtQfXenm9ho6/aOhZkq+KOYrQkBJsSBUgdjc7oY0OHabssDnGjfBvkfCyvEJ60H1g2tAtc7sffrf+fR62jFepMyVN3l+MFZTR+NTM/3DJPD/+MWAB+DodWHdOpkVsfSANfvQHquMHGgblZ/ly3wx7KDKtG+IifvF2Mvdrn7AqGl5+10oV7mPc20+FxScJ/FAgJN+UKwesEFp29Rz8O/BQ0UZvxgUDc/Wfx2RwPoOIC0mVgHiJvBq2dxa+lJVtmk98u46bpATXnK7LZ7Td8O7SFc8veajBd4AiaLdoAPSRwENrS0wpy1uJPtLsT5jhZQpdPhHeqKfn5vNtXfcvi5+hE+dqmx9jpCKsajxaRTU5kN1uEsG1bVPxHNBwjXengdH2DfMD/r8ZKm1jLk3A2oo/7uoAIZ8tL47bZ40hLFLH0OGMYW53CrP57kGmUmOVdV9lkGrB+fEF/k2+JYcuPkUxuFhRrM0Qti+LTmIdeI6x/Wv8QXqT3mK4OCB+eZooUlrWdULWo+nP2HquCau/LSZ3dNnpBaytxCZ4npLP/jNDAHBe5n1GTddpWe5gdcBEFU1+WSDSYW+yN5KcilLIKW6EJhlc16+QzMoU7vBodRV++qJjafb7sFcV87Nkxp8+JTqWP+j9Dp+9/OWgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+const MOCHI_BODY = "data:image/webp;base64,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";
+const mochi = (mood = "") => `<svg class="mochi ${mood}" viewBox="-42 0 470 470" aria-hidden="true"><image href="${MOCHI_BODY}" width="386" height="470"/>
+  <g class="head"><image href="${MOCHI_HEAD}" width="386" height="470"/><g class="shut"><path d="M79 199Q122 184 158 214 170 236 165 246 130 264 100 252 78 236 79 199ZM307 199Q264 184 228 214 216 236 221 246 256 264 286 252 308 236 307 199Z" fill="#f6f1ec"/><path d="M84 226Q120 256 160 238M302 226Q266 256 226 238" fill="none" stroke="#6b6268" stroke-width="6" stroke-linecap="round"/></g></g></svg>`;
+let moodTimer;
+function mood(name, ms) {
+  clearTimeout(moodTimer);
+  document.querySelectorAll("#askbtn .mochi, #tutor header .mochi").forEach((m) => { m.classList.remove("think", "happy", "worry"); if (name) { m.getBoundingClientRect(); m.classList.add(name); } });
+  if (ms) moodTimer = setTimeout(mood, ms);
+}
+let bench = null, asking = null;
+let chat = [];
+const keepChat = () => { };
+function md(text) {
+  const small = (s) => s.split(/(`[^`\n]+`)/).map((p) => p.length > 2 && p[0] === "`" && p.endsWith("`") ? `<code>${esc(p.slice(1, -1))}</code>` : esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")).join("");
+  return text.split(/(^[ \t]*```[\s\S]*?(?:^[ \t]*```[ \t]*$|(?![\s\S])))/m).map((part) => {
+    if (/^[ \t]*```/.test(part)) return `<pre dir="ltr" tabindex="0">${(/^[ \t]*```py/i.test(part) ? paintPy : paint)(part.replace(/^[ \t]*```.*\n?/, "").replace(/\n?[ \t]*```[ \t]*$/, "")).trimEnd()}</pre>`;
+    return part.trim().split(/\n\s*\n/).filter(Boolean).map((block) => {
+      let html = "", tag = "", line = [];
+      const flush = () => { if (line.length) html += tag ? `<${tag} dir="auto">${line.map((i) => `<li dir="auto">${small(i)}</li>`).join("")}</${tag}>` : `<p dir="auto">${line.map(small).join("<br>")}</p>`; line = []; };
+      for (const l of block.split("\n")) {
+        const li = l.match(/^\s*(?:([-*])|\d+[.)])\s+(.*)/), t = li ? (li[1] ? "ul" : "ol") : "";
+        if (t !== tag) { flush(); tag = t; }
+        line.push(li ? li[2] : l.replace(/^#+\s*/, ""));
+      }
+      flush();
+      return html;
+    }).join("");
+  }).join("");
+}
+/* What the tutor can see: this page, the learner's code, its last output, and the chat. */
+function askText() {
+  const l = byId[location.hash.slice(1)], cut = (s, n) => s.length > n ? s.slice(0, n) + "\n[cut]" : s;
+  const files = (ed) => ed.files().map(([n, t]) => `// ${n}.java\n${t}`).join("\n\n"), seen = (sel) => ($(sel)?.innerText || "").trim();
+  let s = `<progress>Lessons done: ${LESSONS.filter((o) => P.done[o.id]).map((o) => o.title).join(", ") || "none yet"}</progress>\n`;
+  if (l && bench?.id === l.id) s += `<page unit="${COURSE[l.unit].name}" lesson="${l.title}">
+<lesson_text>${l.x.trim()}</lesson_text>
+<example_code>\n${cut(files(bench.ex), 6000)}\n</example_code>
+<example_output>${cut(seen("#ex .slot") + "\n" + seen("#exout"), 2500)}</example_output>
+<challenge>${l.k.d}</challenge>
+<learner_code>\n${cut(files(bench.ed), 24000)}\n</learner_code>
+<last_result>${cut(seen("#ed .slot") + "\n" + seen("#out"), 4000)}</last_result>
+</page>\n`;
+  else s += `<page>${location.hash === "#review" ? "Quiz review" : "Home page with all lessons"}</page>\n`;
+  return s + `<chat>\n${chat.slice(-12).map((m) => `${m.me ? "Learner" : "Mochi"}: ${m.t}`).join("\n\n")}\n</chat>\nAnswer the learner's last message.`;
+}
+function ideas() {
+  const l = byId[location.hash.slice(1)];
+  const list = l ? ["Explain this lesson simply", "Compare this with Python", "Give me a small hint", "What is wrong with my code?"] : ["What should I learn next?", "How is Java different from Python?"];
+  $("#ideas").innerHTML = list.map((t) => `<button data-ask="${t}">${t}</button>`).join("");
+}
+function drawChat() {
+  $("#talk").innerHTML = (chat.length ? "" : `<div class="ai hello">${mochi()}<p>I am Mochi. Yes, a cat can teach Java. On this website I cannot write answers. But I can pack your question together with your lesson and your code, so you can paste it into an AI chat like Claude or ChatGPT.</p></div>`)
+    + chat.map((m) => m.me ? `<div class="me" dir="auto">${esc(m.t)}</div>` : `<div class="ai">${md(m.t)}</div>`).join("");
+  $("#talk").scrollTop = 1e9;
+}
+/* Mochi jumps from one place to the other in an arc. */
+function leap(from, to, ms) {
+  const cat = $(to + " .mochi"), end = cat.getBoundingClientRect();
+  if (!from || !from.width || !end.width || STILL.matches || document.hidden) return;
+  const c = document.createElement("div"), size = from.width; c.className = "leap"; c.innerHTML = mochi();
+  c.style.cssText = `left:${from.left}px;top:${from.top}px;width:${size}px;height:${size}px`; $("svg", c).style.cssText = "width:100%;height:100%";
+  document.body.append(c); cat.style.visibility = "hidden";
+  const x = end.left - from.left, y = end.top - from.top, k = end.width / size, up = Math.min(0, y) - 46;
+  const at = (dx, dy, s, turn) => `translate(${dx}px, ${dy}px) scale(${s}) rotate(${turn}deg)`;
+  const run = c.animate([{ transform: at(0, 0, 1, 0), easing: "cubic-bezier(.2,.7,.4,1)" }, { transform: at(x * .6, Math.max(up, -from.top + 6), (1 + k) / 2 * 1.25, x < 0 ? -10 : 10), offset: .6, easing: "cubic-bezier(.6,0,.8,.5)" }, { transform: at(x, y, k, 0) }], { duration: ms });
+  const land = () => { if (!c.isConnected) return; c.remove(); cat.style.visibility = ""; };
+  run.onfinish = run.oncancel = land; setTimeout(land, ms + 150);
+}
+let closing;
+function openTutor(focus = true) {
+  const box = $("#tutor"), was = !box.hidden && !closing, from = $("#askbtn .mochi").getBoundingClientRect();
+  clearTimeout(closing); closing = 0; box.classList.remove("closing");
+  box.hidden = false; document.body.classList.add("asking"); ideas();
+  if (!was) {
+    drawChat();
+    // Aim at the place where the panel stops, not where it starts sliding.
+    box.style.animation = "none"; leap(from, "#tutor header", 520); box.style.animation = "";
+  }
+  if (focus) $("#askform textarea").focus({ preventScroll: true });
+}
+function closeTutor() {
+  const box = $("#tutor"), b = $("#askbtn");
+  if (box.hidden || closing) return;
+  const from = $("header .mochi", box).getBoundingClientRect();
+  document.body.classList.remove("asking");
+  box.classList.add("closing"); leap(from, "#askbtn", 480);
+  b.classList.remove("back"); b.getBoundingClientRect(); b.classList.add("back"); b.focus({ preventScroll: true });
+  closing = setTimeout(() => { closing = 0; box.hidden = true; box.classList.remove("closing"); }, STILL.matches ? 0 : 240);
+}
+function ask(text) {
+  text = text.trim();
+  if (!text) return;
+  openTutor(!matchMedia("(pointer: coarse)").matches);
+  chat = [{ me: true, t: text }]; drawChat();
+  const packed = "You are Mochi, a patient Java teacher. I am a beginner and I know a little Python. Use short sentences and simple words, and explain every new term. "
+    + "For the challenge, give me hints first and not the full solution.\n\n" + askText().replace("Mochi: ", "");
+  const box = document.createElement("div"); box.className = "ai";
+  box.innerHTML = `<p>Your question is packed with ${byId[location.hash.slice(1)] ? "this lesson and your code" : "the lessons you finished"}. Copy it, then paste it into Claude or ChatGPT.</p><button class="btn main">Copy my question</button>`;
+  $("#talk").append(box); $("#talk").scrollTop = 1e9; mood("happy", 1800);
+  $("button", box).onclick = async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(packed); }
+    catch { const t = document.createElement("textarea"); t.value = packed; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+    b.textContent = "Copied";
+  };
+}
+{
+  const box = $("#askform textarea");
+  $("#askbtn").innerHTML = mochi() + "Ask Mochi"; $("#askbtn").onclick = () => openTutor();
+  $("#tutor header").insertAdjacentHTML("afterbegin", mochi());
+  $("#shut").onclick = closeTutor;
+  $("#fresh").onclick = () => { chat = []; keepChat(); drawChat(); box.focus(); };
+  const go = () => { if (asking) { asking.abort(); return; } const t = box.value; box.value = ""; box.style.height = ""; ask(t); };
+  $("#askform").onsubmit = (e) => { e.preventDefault(); go(); };
+  box.oninput = () => { box.style.height = ""; box.style.height = box.scrollHeight + 2 + "px"; };
+  box.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!asking) go(); } };
+  $("#tutor").onkeydown = (e) => { if (e.key === "Escape") closeTutor(); };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) ask(b.dataset.ask); });
+}
+
+function route() {
+  if (routed && !STILL.matches && !document.hidden && document.startViewTransition) {
+    const t = document.startViewTransition(paintPage), quiet = () => {};
+    t.ready.catch(quiet); t.finished.catch(quiet); setTimeout(() => t.skipTransition(), 700);
+  } else paintPage();
+  routed = true;
+}
+let routed = false;
+function paintPage() {
+  const id = location.hash.slice(1), l = byId[id];
+  document.body.classList.toggle("home", !l && id !== "review");
+  drawNav(l?.id);
+  if (l) drawLesson(l); else if (id === "review") drawReview(); else drawHome();
+  if (!$("#tutor").hidden) ideas();
+  document.title = (l ? l.title + " - " : "") + "Learn Java";
+  scrollTo({ top: 0, behavior: "instant" });
+}
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-go]");
+  if (go) { if (location.hash.slice(1) === go.dataset.go) route(); else location.hash = go.dataset.go; }
+});
+addEventListener("hashchange", route);
+const flush = () => { if (loaded) try { localStorage.learnJava = JSON.stringify(P); } catch {} };
+addEventListener("pagehide", flush);
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+// The course open in two tabs: take over what the other one saved.
+addEventListener("storage", (e) => { if (e.key === "learnJava" && e.newValue) P = { ...structuredClone(EMPTY), ...JSON.parse(e.newValue) }; });
+try { P = { ...structuredClone(EMPTY), ...JSON.parse(localStorage.learnJava || "{}") }; } catch {}
+loaded = true; route();
+// Java needs some seconds to start, so begin while the learner is still reading.
+const warm = () => { if (byId[location.hash.slice(1)]) setTimeout(() => startJava().catch(() => {}), 1200); };
+warm(); addEventListener("hashchange", warm);
+</script>
+</body>
+</html>
